@@ -10,10 +10,11 @@ type User = {
 };
 export default function TabTwoScreen() {
   const [data, setData] = useState<User[]>([]);
+  const API_URL = process.env.EXPO_PUBLIC_API_URL;
   useEffect(() => {
     const userGet = async () => {
       try {
-        const response = await fetch("http://192.168.1.140:3000/users", {
+        const response = await fetch(`${API_URL}/users`, {
           method: "GET",
           headers: { "Content-Type": "application/json" },
           credentials: "include",
@@ -36,7 +37,7 @@ export default function TabTwoScreen() {
       <ThemedText>d it works</ThemedText>
       <ThemedText>d it works</ThemedText>
       {data.map((data, i) => (
-        <ThemedText key={i}>{data.user_username}</ThemedText>
+        <ThemedText key={i}>{data.user_email}</ThemedText>
       ))}
     </>
   );

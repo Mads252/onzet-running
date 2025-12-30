@@ -1,7 +1,8 @@
 import express from "express";
 import cors from "cors";
 import { db } from "./database.js";
-
+import dotenv from "dotenv";
+dotenv.config();
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -15,11 +16,13 @@ app.use(express.json());
 //   })
 // )
 // const PORT = process.env.PORT || 3000;
+const frontendUrl = process.env.FRONTEND_URL;
+const backendUrl = process.env.BACKEND_URL;
+const port = process.env.PORT || 3000;
 
-const PageUrl = "http://127.0.0.1:19006"; // Expo web
 app.use(
   cors({
-    origin: ["http://192.168.1.140:8081", "http://192.168.1.140:3000"],
+    origin: [backendUrl, frontendUrl],
     credentials: true, // supports_credentials
     allowedHeaders: ["Content-Type", "Authorization"],
     exposedHeaders: ["Content-Type"],
