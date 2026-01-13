@@ -6,15 +6,7 @@ dotenv.config();
 const app = express();
 app.use(cors());
 app.use(express.json());
-// Enable CORS for specific origins, might be better for security
-// app.use(
-//   cors({
-//     origin: [
-//       "http://localhost:19006", // Expo web
-//       "http://localhost:3000",  // same-origin (optional)
-//     ],
-//   })
-// )
+
 // const PORT = process.env.PORT || 3000;
 const frontendUrl = process.env.FRONTEND_URL;
 const backendUrl = process.env.BACKEND_URL;
@@ -28,6 +20,16 @@ app.use(
     exposedHeaders: ["Content-Type"],
   })
 );
+
+// app.use(
+//   cors({
+//     origin: [
+//       backendUrl, // Expo web
+//       frontendUrl, // same-origin (optional)
+//     ],
+//     supports_credentials: true,
+//   })
+// );
 
 app.get("/users", async (_req, res) => {
   try {

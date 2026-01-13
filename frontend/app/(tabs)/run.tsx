@@ -17,7 +17,7 @@ export default function TabTwoScreen() {
         const response = await fetch(`${API_URL}/users`, {
           method: "GET",
           headers: { "Content-Type": "application/json" },
-          credentials: "include",
+          // credentials: "include",
         });
         const json = await response.json();
         setData(json);
