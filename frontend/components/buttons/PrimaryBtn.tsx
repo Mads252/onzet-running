@@ -6,8 +6,8 @@ type PrimaryBtnProps = {
 
 const PrimaryBtn = ({ btn_text }: PrimaryBtnProps) => {
   return (
-    <Pressable onPress={() => console.log("Pressed Primary Button")}>
-      <Text>{btn_text}</Text>
+    <Pressable className="bg-red-500 p-4 rounded" onPress={() => console.log("Pressed Primary Button")}>
+      <Text className="text-white">{btn_text}</Text>
     </Pressable>
   );
 };
