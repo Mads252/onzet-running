@@ -1,4 +1,5 @@
 "use client";
+import PrimaryBtn from "@/components/buttons/PrimaryBtn";
 import { ThemedText } from "@/components/themed-text";
 import { useState, useEffect } from "react";
 
@@ -39,6 +40,7 @@ export default function TabTwoScreen() {
       {data.map((data, i) => (
         <ThemedText key={i}>{data.user_email}</ThemedText>
       ))}
+      <PrimaryBtn btn_text="Submit" />
     </>
   );
 }
