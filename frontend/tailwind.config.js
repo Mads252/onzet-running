@@ -10,6 +10,7 @@ module.exports = {
         BebasNeue: ["BebasNeue-Regular"],
         Inter: ["Inter-Regular"],
         InterItalic: ["Inter-Italic"],
+        InterSemiBold: ["Inter-SemiBold"],
       },
       colors: {
         primary: {
@@ -24,6 +25,7 @@ module.exports = {
           800: "#454545",
           900: "#3d3d3d",
           950: "#111111",
+          1000: "#1A1A1A",
         },
 
         accent: {
