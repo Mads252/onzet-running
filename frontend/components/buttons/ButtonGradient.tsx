@@ -3,8 +3,17 @@ import { Text, Pressable } from "react-native";
 type ButtonGradientProps = {
   handleSubmit: () => void;
   buttonText: string;
+  step?: number | undefined;
+  setStep?: (step: number) => void | undefined;
 };
-const ButtonGradient = ({ handleSubmit, buttonText }: ButtonGradientProps) => {
+const ButtonGradient = ({ handleSubmit, buttonText, step, setStep }: ButtonGradientProps) => {
+  const buttonPress = () => {
+    handleSubmit();
+    if (setStep && step !== undefined) {
+      setStep(step + 1);
+    }
+    console.log(step);
+  };
   return (
     <LinearGradient
       style={{ borderRadius: 8, overflow: "hidden" }}
@@ -13,7 +22,12 @@ const ButtonGradient = ({ handleSubmit, buttonText }: ButtonGradientProps) => {
       start={{ x: 1, y: 0 }}
       end={{ x: 0, y: 1 }}
     >
-      <Pressable className="p-4  rounded-[8px] overflow-hidden" onPress={handleSubmit}>
+      <Pressable
+        className="p-4  rounded-[8px] overflow-hidden"
+        onPress={() => {
+          buttonPress();
+        }}
+      >
         <Text className="text-primary-50 text-center font-InterSemiBold">{buttonText}</Text>
       </Pressable>
     </LinearGradient>
