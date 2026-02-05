@@ -11,7 +11,10 @@ const BackwardButton = ({ setStep, step }: BackwardButtonProps) => {
         if (step > 1) {
           console.log("Decreasing step to", step - 1);
           setStep(step - 1);
+        } else if (step === 1) {
+          console.log("At first step, cannot go back further");
         }
+
         console.log(step, "Back pressed nothing happened");
       }}
       className="mb-4 bg-primary-1000 border-2 border-primary-800 content-fit rounded-[8px] w-10 h-10 items-center justify-center"

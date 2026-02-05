@@ -1,22 +1,30 @@
 import { View } from "react-native";
-import { useState } from "react";
 import Input from "../Input";
 import ButtonGradient from "../../buttons/ButtonGradient";
+type signupData = {
+  firstName: string;
+  lastName: string;
+  birthday: string;
+  gender: string;
+  email: string;
+  password: string;
+  repeatPassword: string;
+};
 type SignupStep2Props = {
   setStep: (step: number) => void;
   step: number;
+  data: signupData;
+  setData: React.Dispatch<React.SetStateAction<signupData>>;
 };
-const SignupStep2 = ({ setStep, step }: SignupStep2Props) => {
-  const [birthday, setBirthday] = useState("");
-  const [gender, setGender] = useState("");
-
+const SignupStep2 = ({ setStep, step, data, setData }: SignupStep2Props) => {
   const handleSubmit = () => {
-    console.log({ birthday, gender });
+    console.log(data, "CHECK");
+    console.log({ birthday: data.birthday, gender: data.gender });
   };
   return (
     <View className="flex flex-col gap-3">
-      <Input InputValue={birthday} setInputValue={setBirthday} placeholder="Enter birthday" inputHeader="Birthday" />
-      <Input InputValue={gender} setInputValue={setGender} placeholder="Enter gender" inputHeader="Gender" />
+      <Input InputValue={data.birthday} setInputValue={(value) => setData(() => ({ ...data, birthday: value }))} placeholder="Enter birthday" inputHeader="Birthday" />
+      <Input InputValue={data.gender} setInputValue={(value) => setData(() => ({ ...data, gender: value }))} placeholder="Enter gender" inputHeader="Gender" />
       <ButtonGradient buttonText="Continue" handleSubmit={handleSubmit} setStep={setStep} step={step} />
     </View>
   );
