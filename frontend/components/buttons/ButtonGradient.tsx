@@ -1,5 +1,7 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { Text, Pressable } from "react-native";
+import { useRouter } from "expo-router";
+
 type ButtonGradientProps = {
   handleSubmit: () => void;
   buttonText: string;
@@ -7,12 +9,15 @@ type ButtonGradientProps = {
   setStep?: (step: number) => void | undefined;
 };
 const ButtonGradient = ({ handleSubmit, buttonText, step, setStep }: ButtonGradientProps) => {
+  const router = useRouter();
   const buttonPress = () => {
     handleSubmit();
     if (setStep && step !== undefined) {
+      if (step === 2) {
+        router.push("/");
+      }
       setStep(step + 1);
     }
-    console.log(step);
   };
   return (
     <LinearGradient

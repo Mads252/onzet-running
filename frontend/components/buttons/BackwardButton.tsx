@@ -1,10 +1,13 @@
 import { Pressable } from "react-native";
 import { Image } from "expo-image";
+import { useRouter } from "expo-router";
 type BackwardButtonProps = {
   setStep: (step: number) => void;
   step: number;
 };
+
 const BackwardButton = ({ setStep, step }: BackwardButtonProps) => {
+  const router = useRouter();
   return (
     <Pressable
       onPress={() => {
@@ -12,7 +15,8 @@ const BackwardButton = ({ setStep, step }: BackwardButtonProps) => {
           console.log("Decreasing step to", step - 1);
           setStep(step - 1);
         } else if (step === 1) {
-          console.log("At first step, cannot go back further");
+          console.log("Redirect to login, no more steps backwards");
+          router.push("/login");
         }
 
         console.log(step, "Back pressed nothing happened");

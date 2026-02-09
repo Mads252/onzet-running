@@ -4,8 +4,6 @@ import ButtonGradient from "../../buttons/ButtonGradient";
 type signupData = {
   firstName: string;
   lastName: string;
-  birthday: string;
-  gender: string;
   email: string;
   password: string;
   repeatPassword: string;
