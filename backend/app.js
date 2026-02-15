@@ -47,6 +47,29 @@ app.get("/users", async (_req, res) => {
 //   console.log("API running on http://127.0.0.1:3000/users");
 // });
 
+app.post("/login", async (req, res) => {
+  console.log("man i HOPE THIS WORKS");
+  console.log("Received login request with body:", req.body);
+  try {
+    const { email, password } = req.body;
+    if (!email || !password) {
+      return res.status(400).json({ error: "Email and password are requried" });
+    }
+    const [userAuth] = await db.query("SELECT `user_email`, `user_password` FROM `users` WHERE user_email = ? AND user_password = ?", [email, password]);
+    if (userAuth.length === 0) {
+      return res.status(401).json({ error: "Invalid email or password" });
+    }
+    console.log("redicreting to home");
+    res.status(200).json({ message: "Login successful", success: true });
+    // return res.json({ success: true });
+  } catch (error) {
+    console.error("Login error:", error);
+    return res.status(500).json({
+      error: error?.message ?? "Something went wrong",
+    });
+  }
+});
+
 app.post("/signup", async (req, res) => {
   console.log("Received signup request with body:", req.body);
 
