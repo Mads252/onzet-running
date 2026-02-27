@@ -14,9 +14,13 @@ export async function Login(authLogin: LoginCheck) {
 
   const data = await res.json();
 
-  console.log(data);
+  // console.log(data);
   if (res.ok) {
+    console.log("!!!!!!!!!!!!!!!!!!");
     console.log("Login successful:", data.success);
+    console.log("##########################");
+    console.log("Login TOKEN:", data.jwt_token);
+    console.log("Login TOKEN PLS");
   }
   if (!res.ok) throw new Error(data.error ?? `Signup failed with status `);
   return data;

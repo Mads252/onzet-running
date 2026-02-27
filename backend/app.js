@@ -2,6 +2,8 @@ import express from "express";
 import cors from "cors";
 import { db } from "./database.js";
 import dotenv from "dotenv";
+import crypto from "crypto";
+import jwt from "jsonwebtoken";
 dotenv.config();
 const app = express();
 // app.use(cors());
@@ -21,16 +23,6 @@ app.use(
   }),
 );
 
-// app.use(
-//   cors({
-//     origin: [
-//       backendUrl, // Expo web
-//       frontendUrl, // same-origin (optional)
-//     ],
-//     supports_credentials: true,
-//   })
-// );
-
 app.get("/users", async (_req, res) => {
   try {
     const [rows] = await db.query("SELECT * FROM users");
@@ -42,15 +34,22 @@ app.get("/users", async (_req, res) => {
   }
 });
 
-// Listen on port 3000 to check if the server is running, and log a message to the console
-// app.listen(3000, () => {
-//   console.log("API running on http://127.0.0.1:3000/users");
-// });
-
 app.post("/login", async (req, res) => {
-  console.log("man i HOPE THIS WORKS");
   console.log("Received login request with body:", req.body);
+  // const session_selector = "key";
+  // const session_verifier = "value";
+  // const refreshToken = `${session_selector}.${session_verifier}`;
+  // const [session_selector, session_verifier] = refreshToken.split(".");
+  // const session_verifier_stored_hashed = "hashed_value"; // This should be retrieved from the database
+  // const session_verifier_incomming_hashed = sha256(session_verifier);
   try {
+    const session_opaqua_token = crypto.randomBytes(32).toString("hex");
+    const session_selector = crypto.randomBytes(16).toString("hex");
+    const userId = 1; // This should be the authenticated user's ID
+    const refreshToken = `${session_selector}.${session_opaqua_token}`;
+    const session_opaqua_token_hashed = crypto.createHash("sha256").update(session_opaqua_token).digest("hex");
+
+    const jwt_token = jwt.sign({ userId }, process.env.JWT_ACCESS_SECRET, { expiresIn: "15m" });
     const { email, password } = req.body;
     if (!email || !password) {
       return res.status(400).json({ error: "Email and password are requried" });
@@ -59,8 +58,8 @@ app.post("/login", async (req, res) => {
     if (userAuth.length === 0) {
       return res.status(401).json({ error: "Invalid email or password" });
     }
-    console.log("redicreting to home");
-    res.status(200).json({ message: "Login successful", success: true });
+    console.log("JWT", jwt_token);
+    res.status(200).json({ jwt_token: jwt_token, success: true });
     // return res.json({ success: true });
   } catch (error) {
     console.error("Login error:", error);
@@ -96,3 +95,20 @@ app.post("/signup", async (req, res) => {
 });
 
 app.listen(port, () => console.log(`Server running on port ${port}`));
+
+app.get("/protected", (req, res) => {
+  console.log("Received request for protected route");
+  const authHeader = req.headers.authorization;
+  const token = authHeader?.split(" ")[1];
+
+  console.log("#####", token);
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_ACCESS_SECRET);
+    console.log("Token verified successfully:", decoded);
+    res.json({ message: "Access granted", user: decoded });
+  } catch (error) {
+    console.error("Token verification failed:", error);
+    res.status(401).json({ message: "Unauthorized" });
+  }
+});
