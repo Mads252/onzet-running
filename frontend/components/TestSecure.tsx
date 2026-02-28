@@ -21,7 +21,7 @@ async function getValueFor(key: Props["key"]) {
 
 export default function App() {
   const [key, onChangeKey] = useState("token");
-  const [value, onChangeValue] = useState("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc3MjE5NzgyMCwiZXhwIjoxNzcyMTk4NzIwfQ.cdApNsem3GyCswy4ZGiX-bPFrDjAcq5KOEuOKGf0Xts");
+  const [value, onChangeValue] = useState("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc3MjE5OTA1NywiZXhwIjoxNzcyMTk5OTU3fQ.tIJq14J7pMxARRtD4L-6ymELjIfUMf8lOFmu29BJxJk");
 
   return (
     <View style={styles.container}>
@@ -34,7 +34,7 @@ export default function App() {
         onPress={() => {
           save({ key, value } as Props);
           onChangeKey("token");
-          onChangeValue("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc3MjE5NzgyMCwiZXhwIjoxNzcyMTk4NzIwfQ.cdApNsem3GyCswy4ZGiX-bPFrDjAcq5KOEuOKGf0Xts");
+          onChangeValue("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc3MjE5OTA1NywiZXhwIjoxNzcyMTk5OTU3fQ.tIJq14J7pMxARRtD4L-6ymELjIfUMf8lOFmu29BJxJk");
         }}
       ></Pressable>
       <Pressable

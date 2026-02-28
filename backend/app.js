@@ -3,7 +3,7 @@ import cors from "cors";
 import { db } from "./database.js";
 import dotenv from "dotenv";
 import crypto from "crypto";
-import jwt from "jsonwebtoken";
+import { jwtSignToken, jwtVerifyToken } from "./jwt_handles.js";
 dotenv.config();
 const app = express();
 // app.use(cors());
@@ -48,8 +48,8 @@ app.post("/login", async (req, res) => {
     const userId = 1; // This should be the authenticated user's ID
     const refreshToken = `${session_selector}.${session_opaqua_token}`;
     const session_opaqua_token_hashed = crypto.createHash("sha256").update(session_opaqua_token).digest("hex");
-
-    const jwt_token = jwt.sign({ userId }, process.env.JWT_ACCESS_SECRET, { expiresIn: "15m" });
+    const jwt_token = jwtSignToken(userId);
+    // const jwt_token = jwt.sign({ userId }, process.env.JWT_ACCESS_SECRET, { expiresIn: "15m" });
     const { email, password } = req.body;
     if (!email || !password) {
       return res.status(400).json({ error: "Email and password are requried" });
@@ -104,8 +104,10 @@ app.get("/protected", (req, res) => {
   console.log("#####", token);
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_ACCESS_SECRET);
-    console.log("Token verified successfully:", decoded);
+    const decoded = jwtVerifyToken(token);
+    if (!decoded) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
     res.json({ message: "Access granted", user: decoded });
   } catch (error) {
     console.error("Token verification failed:", error);
