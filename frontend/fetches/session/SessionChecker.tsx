@@ -1,15 +1,15 @@
 import * as SecureStore from "expo-secure-store";
 
-export async function fetchProtected() {
+export async function SessionChecker() {
   const token = await SecureStore.getItemAsync("token");
-  console.log("Token retrieved from secure storage:", token);
+  console.log("Retrieved token:", token);
   if (!token) {
     console.log("No token found");
     return;
   }
 
-  const response = await fetch("http://localhost:3000/protected", {
-    method: "GET",
+  const response = await fetch("http://localhost:3000/sessionCheck", {
+    method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,
       "Content-Type": "application/json",
@@ -22,5 +22,6 @@ export async function fetchProtected() {
     console.log("Success:", data);
   } else {
     console.log("Unauthorized");
+    console.log("Failed to fetch :", response);
   }
 }

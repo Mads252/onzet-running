@@ -1,7 +1,9 @@
+import { setSessionKeyAndValue, getSessionValue } from "@/utils/secureStorageExpo";
 type LoginCheck = {
   email: string;
   password: string;
 };
+
 export async function Login(authLogin: LoginCheck) {
   console.log("Login body:", authLogin);
 
@@ -16,11 +18,8 @@ export async function Login(authLogin: LoginCheck) {
 
   // console.log(data);
   if (res.ok) {
-    console.log("!!!!!!!!!!!!!!!!!!");
-    console.log("Login successful:", data.success);
-    console.log("##########################");
-    console.log("Login TOKEN:", data.jwt_token);
-    console.log("Login TOKEN PLS");
+    setSessionKeyAndValue({ key: "token", value: data.jwt_token });
+    getSessionValue("token");
   }
   if (!res.ok) throw new Error(data.error ?? `Signup failed with status `);
   return data;

@@ -1,14 +1,14 @@
 import { Text, StyleSheet, Pressable } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import MapView from "react-native-maps";
-import TestSecure from "@/components/TestSecure";
-import { fetchProtected } from "@/components/TestFetch";
+
+import { SessionChecker } from "@/fetches/session/SessionChecker";
 const handleSubmit = async () => {
   try {
-    console.log("Fetching protected resource...");
-    await fetchProtected();
+    console.log("Checking session...");
+    await SessionChecker();
   } catch (error) {
-    console.error("Protected fetch failed", error);
+    console.error("Session check failed", error);
   }
 };
 const index = () => {
@@ -17,7 +17,7 @@ const index = () => {
       {/* <Text className="font-BebasNeue text-4xl">Welcome to the Home Screen</Text>
       <Text className="font-Inter text-base">This is a sample application using Expo Router.</Text>
       <Text className="font-InterItalic text-base">This is a sample application using Expo Router.</Text> */}
-      <TestSecure />
+
       {/* <MapView style={styles.map} /> */}
       <Pressable
         className="p-4  rounded-[8px] overflow-hidden bg-black mt-20"

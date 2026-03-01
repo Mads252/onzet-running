@@ -96,7 +96,7 @@ app.post("/signup", async (req, res) => {
 
 app.listen(port, () => console.log(`Server running on port ${port}`));
 
-app.get("/protected", (req, res) => {
+app.post("/sessionCheck", (req, res) => {
   console.log("Received request for protected route");
   const authHeader = req.headers.authorization;
   const token = authHeader?.split(" ")[1];
@@ -105,9 +105,14 @@ app.get("/protected", (req, res) => {
 
   try {
     const decoded = jwtVerifyToken(token);
+    console.log("Decoded token:", decoded);
     if (!decoded) {
       return res.status(401).json({ message: "Unauthorized" });
     }
+    if (decoded.exp < Math.floor(Date.now() / 1000)) {
+      return res.status(401).json({ message: "Token expired" });
+    }
+
     res.json({ message: "Access granted", user: decoded });
   } catch (error) {
     console.error("Token verification failed:", error);
