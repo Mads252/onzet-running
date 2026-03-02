@@ -3,6 +3,7 @@ import cors from "cors";
 import { db } from "./database.js";
 import dotenv from "dotenv";
 import crypto from "crypto";
+import bcrypt from "bcrypt";
 import { jwtSignToken, jwtVerifyToken } from "./jwt_handles.js";
 dotenv.config();
 const app = express();
@@ -35,32 +36,41 @@ app.get("/users", async (_req, res) => {
 });
 
 app.post("/login", async (req, res) => {
-  console.log("Received login request with body:", req.body);
-  // const session_selector = "key";
-  // const session_verifier = "value";
   // const refreshToken = `${session_selector}.${session_verifier}`;
   // const [session_selector, session_verifier] = refreshToken.split(".");
-  // const session_verifier_stored_hashed = "hashed_value"; // This should be retrieved from the database
-  // const session_verifier_incomming_hashed = sha256(session_verifier);
+
   try {
-    const session_opaqua_token = crypto.randomBytes(32).toString("hex");
-    const session_selector = crypto.randomBytes(16).toString("hex");
-    const userId = 1; // This should be the authenticated user's ID
-    const refreshToken = `${session_selector}.${session_opaqua_token}`;
-    const session_opaqua_token_hashed = crypto.createHash("sha256").update(session_opaqua_token).digest("hex");
-    const jwt_token = jwtSignToken(userId);
-    // const jwt_token = jwt.sign({ userId }, process.env.JWT_ACCESS_SECRET, { expiresIn: "15m" });
     const { email, password } = req.body;
+
     if (!email || !password) {
       return res.status(400).json({ error: "Email and password are requried" });
     }
-    const [userAuth] = await db.query("SELECT `user_email`, `user_password` FROM `users` WHERE user_email = ? AND user_password = ?", [email, password]);
+    const [userAuth] = await db.query("SELECT `user_email`, `user_password` FROM `users` WHERE user_email = ?", [email]);
     if (userAuth.length === 0) {
       return res.status(401).json({ error: "Invalid email or password" });
     }
-    console.log("JWT", jwt_token);
-    res.status(200).json({ jwt_token: jwt_token, success: true });
-    // return res.json({ success: true });
+    const passwordHashCompare = await bcrypt.compare(password, userAuth[0].user_password);
+    if (!passwordHashCompare) {
+      return res.status(401).json({ error: "Invalid email or password" });
+    }
+    const [user_pk] = await db.query("SELECT `user_pk` FROM `users` WHERE user_email = ?", [email]);
+    const session_opaqua_token = crypto.randomBytes(32).toString("hex");
+    const session_selector = crypto.randomBytes(16).toString("hex");
+    const userId = user_pk[0].user_pk; // This should be the authenticated user's ID
+    const session_opaqua_token_hashed = crypto.createHash("sha256").update(session_opaqua_token).digest("hex");
+    const sessionCreatedAt = new Date(Date.now());
+    const sessionExpiry = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); // 7 days from now
+    const jwt_token = jwtSignToken(userId);
+    const refreshToken = `${session_selector}.${session_opaqua_token}`;
+
+    const [sessionInsert] = await db.query("INSERT INTO `sessions` (`session_selector`, `session_verifer_hash`, `session_created_at`, `session_expired_at`, `user_fk`) VALUES (?, ?, ?, ?, ?)", [
+      session_selector,
+      session_opaqua_token_hashed,
+      sessionCreatedAt,
+      sessionExpiry,
+      userId,
+    ]);
+    res.status(200).json({ jwt_token: jwt_token, success: true, refreshToken: refreshToken });
   } catch (error) {
     console.error("Login error:", error);
     return res.status(500).json({
@@ -74,6 +84,7 @@ app.post("/signup", async (req, res) => {
 
   const { firstName, lastName, email, password } = req.body;
   const username = "129";
+  const hashedPassword = await bcrypt.hash(password, 10);
   console.log("Received signup data:", { firstName, lastName, email, password });
   console.log("req.body:", req.body);
   if (!firstName || !lastName || !email || !password) {
@@ -81,9 +92,8 @@ app.post("/signup", async (req, res) => {
   }
 
   try {
-    // const hashedPassword = await bcrypt.hash(password, 10);
     console.log("Lets try");
-    const [result] = await db.query("INSERT INTO `users`( `user_username`, `user_email`, `user_password`, `user_firstName`, `user_lastName`) VALUES (?, ?, ?, ?, ?)", [username, email, password, firstName, lastName]);
+    const [result] = await db.query("INSERT INTO `users`( `user_username`, `user_email`, `user_password`, `user_firstName`, `user_lastName`) VALUES (?, ?, ?, ?, ?)", [username, email, hashedPassword, firstName, lastName]);
     console.log("User created:", result);
     res.status(201).json({ id: result.insertId, firstName, lastName, email });
   } catch (error) {

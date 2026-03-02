@@ -19,7 +19,9 @@ export async function Login(authLogin: LoginCheck) {
   // console.log(data);
   if (res.ok) {
     setSessionKeyAndValue({ key: "token", value: data.jwt_token });
+    setSessionKeyAndValue({ key: "refreshToken", value: data.refreshToken });
     getSessionValue("token");
+    getSessionValue("refreshToken");
   }
   if (!res.ok) throw new Error(data.error ?? `Signup failed with status `);
   return data;

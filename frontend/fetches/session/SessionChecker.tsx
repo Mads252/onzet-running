@@ -2,7 +2,9 @@ import * as SecureStore from "expo-secure-store";
 
 export async function SessionChecker() {
   const token = await SecureStore.getItemAsync("token");
+  const refreshToken = await SecureStore.getItemAsync("refreshToken");
   console.log("Retrieved token:", token);
+  console.log("Retrieved refresh token:", refreshToken);
   if (!token) {
     console.log("No token found");
     return;
