@@ -6,7 +6,8 @@ import { SessionChecker } from "@/fetches/session/SessionChecker";
 const handleSubmit = async () => {
   try {
     console.log("Checking session...");
-    await SessionChecker();
+    const userId = await SessionChecker();
+    console.log("User ID returned:", userId);
   } catch (error) {
     console.error("Session check failed", error);
   }

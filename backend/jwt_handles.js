@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 
 export function jwtSignToken(userID) {
-  const token = jwt.sign({ userId: userID }, process.env.JWT_ACCESS_SECRET, { expiresIn: "15m" });
+  const token = jwt.sign({ userId: userID }, process.env.JWT_ACCESS_SECRET, { expiresIn: "15s" });
   return token;
 }
 
