@@ -42,8 +42,13 @@ app.get("/getUserInSession", async (req, res) => {
     const token = authHeader?.split(" ")[1];
     console.log("token IN GET USER:", token);
     const decoded = jwtVerifyToken(token);
-    console.log("Decoded token in getUserInSession:", decoded.userId);
-    return res.json({ user: decoded });
+    if (!decoded) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+    const userId = decoded.userId;
+    const [userInfo] = await db.query("SELECT `user_username`, `user_firstName`, `user_lastName` FROM `users` WHERE user_pk = ?", [userId]);
+    console.log("Fetched user info in session:", userInfo);
+    return res.json({ user: userInfo });
   } catch (err) {
     console.error("Error fetching user in session:", err);
     return res.status(500).json({ error: "Internal Server Error" });

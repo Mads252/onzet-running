@@ -3,9 +3,10 @@ import { SessionChecker } from "./session/SessionChecker";
 import { RefreshJwtToken } from "./session/RefreshJwtToken";
 export async function GetuserData() {
   const userId = await SessionChecker();
-  if (!userId) {
-    console.error("No user ID found in session", "user:", userId);
-  }
+  console.log("User ID from session check:", userId);
+  //   if (!userId) {
+  //     console.error("No user ID found in session", "user:", userId);
+  //   }
 
   const token = await SecureStore.getItemAsync("token");
   const refreshToken = await SecureStore.getItemAsync("refreshToken");
