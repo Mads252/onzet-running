@@ -26,9 +26,5 @@ export async function SessionChecker() {
     console.error("Error:", errorData);
   }
 
-  // const data = await response.json();
-
-  // const userId = data.user.userId;
-  // return userId;
   return null;
 }

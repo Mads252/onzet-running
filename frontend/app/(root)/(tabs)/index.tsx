@@ -4,27 +4,6 @@ import MapView from "react-native-maps";
 import { GetuserData } from "@/fetches/userFetch";
 import { SessionChecker } from "@/fetches/session/SessionChecker";
 import { useEffect, useState } from "react";
-
-// const handleSubmit = async () => {
-//   try {
-//     const userId = await SessionChecker();
-
-//     // const userData = await GetuserData();
-//   } catch (error) {
-//     console.error("Session check failed", error);
-//   }
-// };
-// const handleSubmitMe = async () => {
-//   try {
-//     const userData = await GetuserData();
-//     console.log("User data in handleSubmitMe:", userData);
-//     console.log("User data in handleSubmitMe:", userData.user[0].user_firstName);
-//     const userDataSimple = userData.user[0];
-//     console.log("MAKE IT SIMPLE:", userDataSimple.user_username);
-//   } catch (error) {
-//     console.error("Session check failed", error);
-//   }
-// };
 interface UserData {
   user: {
     user_firstName: string;
@@ -47,9 +26,7 @@ const Index = () => {
       }
     })();
   }, []);
-  // const userData = GetuserData();
-  // const userDataSimple = userData.user[0];
-  // console.log("MAKE IT SIMPLE:", userDataSimple.user_username);
+
   return (
     <SafeAreaView>
       {/* <Text className="font-BebasNeue text-4xl">Welcome to the Home Screen</Text>

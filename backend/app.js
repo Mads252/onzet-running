@@ -15,6 +15,8 @@ const frontendUrl = process.env.FRONTEND_URL;
 const backendUrl = process.env.BACKEND_URL;
 const port = process.env.PORT || 3000;
 
+app.listen(port, () => console.log(`Server running on port ${port}`));
+
 app.use(
   cors({
     origin: [backendUrl, frontendUrl],
@@ -37,17 +39,14 @@ app.get("/users", async (_req, res) => {
 
 app.get("/getUserInSession", async (req, res) => {
   try {
-    console.log("Received request for getUserInSession");
     const authHeader = req.headers.authorization;
     const token = authHeader?.split(" ")[1];
-    console.log("token IN GET USER:", token);
     const decoded = jwtVerifyToken(token);
     if (!decoded) {
       return res.status(401).json({ message: "Unauthorized" });
     }
     const userId = decoded.userId;
     const [userInfo] = await db.query("SELECT `user_username`, `user_firstName`, `user_lastName` FROM `users` WHERE user_pk = ?", [userId]);
-    console.log("Fetched user info in session:", userInfo);
     return res.json({ user: userInfo });
   } catch (err) {
     console.error("Error fetching user in session:", err);
@@ -56,8 +55,6 @@ app.get("/getUserInSession", async (req, res) => {
 });
 
 app.post("/login", async (req, res) => {
-  // const refreshToken = `${session_selector}.${session_verifier}`;
-
   try {
     const { email, password } = req.body;
 
@@ -118,8 +115,6 @@ app.post("/signup", async (req, res) => {
     });
   }
 });
-
-app.listen(port, () => console.log(`Server running on port ${port}`));
 
 app.post("/sessionCheck", async (req, res) => {
   const authHeader = req.headers.authorization;
