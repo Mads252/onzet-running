@@ -35,6 +35,21 @@ app.get("/users", async (_req, res) => {
   }
 });
 
+app.get("/getUserInSession", async (req, res) => {
+  try {
+    console.log("Received request for getUserInSession");
+    const authHeader = req.headers.authorization;
+    const token = authHeader?.split(" ")[1];
+    console.log("token IN GET USER:", token);
+    const decoded = jwtVerifyToken(token);
+    console.log("Decoded token in getUserInSession:", decoded.userId);
+    return res.json({ user: decoded });
+  } catch (err) {
+    console.error("Error fetching user in session:", err);
+    return res.status(500).json({ error: "Internal Server Error" });
+  }
+});
+
 app.post("/login", async (req, res) => {
   // const refreshToken = `${session_selector}.${session_verifier}`;
 
@@ -79,21 +94,17 @@ app.post("/login", async (req, res) => {
 });
 
 app.post("/signup", async (req, res) => {
-  console.log("Received signup request with body:", req.body);
-
   const { firstName, lastName, email, password } = req.body;
   const username = "129";
   const hashedPassword = await bcrypt.hash(password, 10);
-  console.log("Received signup data:", { firstName, lastName, email, password });
-  console.log("req.body:", req.body);
 
   try {
     if (!firstName || !lastName || !email || !password) {
       return res.status(400).json({ error: "All fields are required" });
     }
-    console.log("Lets try");
+
     const [result] = await db.query("INSERT INTO `users`( `user_username`, `user_email`, `user_password`, `user_firstName`, `user_lastName`) VALUES (?, ?, ?, ?, ?)", [username, email, hashedPassword, firstName, lastName]);
-    console.log("User created:", result);
+
     return res.status(201).json({ id: result.insertId, firstName, lastName, email });
   } catch (error) {
     console.error("Signup error:", error);
@@ -106,10 +117,8 @@ app.post("/signup", async (req, res) => {
 app.listen(port, () => console.log(`Server running on port ${port}`));
 
 app.post("/sessionCheck", async (req, res) => {
-  console.log("Received request for protected route");
   const authHeader = req.headers.authorization;
   const token = authHeader?.split(" ")[1];
-  console.log("Authorization header:", authHeader);
 
   try {
     const decoded = jwtVerifyToken(token);
@@ -137,11 +146,12 @@ app.post("/refreshToken", async (req, res) => {
     const [fetchedSession] = await db.query("SELECT * FROM `sessions` WHERE session_selector = ?", [session_selector]);
     const session_expired = fetchedSession[0].session_expired_at;
     const session_expired_timestamp = new Date(session_expired).getTime();
-    console.log("Session expired timestamp:", session_expired_timestamp, "Current timestamp:", Date.now());
+    const storedHashFromDB = fetchedSession[0].session_verifer_hash;
+
     if (session_expired_timestamp < Date.now()) {
       // redirect to login, where they can login again
       // Find a way to delete the expired session from the database, may with triggers
-      console.log("Session expired go back to login");
+
       return res.status(401).json({ message: "Session expired" });
     }
     if (!refreshToken) {
@@ -152,14 +162,21 @@ app.post("/refreshToken", async (req, res) => {
     if (session_verifier_hashed !== fetchedSession[0].session_verifer_hash) {
       return res.status(401).json({ message: "Invalid session verifier" });
     }
-    console.log("Fetched session from database:", fetchedSession);
+
+    // A way to prevent timing attacks, by comparing the hashes in a way that takes the same amount of
+    // time regardless of when the first difference is found
+
+    if (!crypto.timingSafeEqual(Buffer.from(session_verifier_hashed, "hex"), Buffer.from(storedHashFromDB, "hex"))) {
+      return res.status(401).json({ message: "Invalid token" });
+    }
+
     const userId = fetchedSession[0].user_fk;
     const newJwtToken = jwtSignToken(userId);
-    console.log("Session verifier is valid, generating new JWT token");
-    console.log("New JWT token generated:", newJwtToken);
+
     return res.json({ jwt_token: newJwtToken });
   } catch (error) {
     console.error("Error refreshing token:", error);
+
     return res.status(500).json({ error: "Internal server error" });
   }
 });

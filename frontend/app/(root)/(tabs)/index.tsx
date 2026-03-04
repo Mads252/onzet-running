@@ -1,13 +1,22 @@
 import { Text, StyleSheet, Pressable } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import MapView from "react-native-maps";
-
+import { GetuserData } from "@/fetches/userFetch";
 import { SessionChecker } from "@/fetches/session/SessionChecker";
-const handleSubmit = async () => {
+
+// const handleSubmit = async () => {
+//   try {
+//     const userId = await SessionChecker();
+
+//     // const userData = await GetuserData();
+//   } catch (error) {
+//     console.error("Session check failed", error);
+//   }
+// };
+const handleSubmitMe = async () => {
   try {
-    console.log("Checking session...");
-    const userId = await SessionChecker();
-    console.log("User ID returned:", userId);
+    const userData = await GetuserData();
+    console.log("User data in handleSubmitMe:", userData);
   } catch (error) {
     console.error("Session check failed", error);
   }
@@ -20,13 +29,14 @@ const index = () => {
       <Text className="font-InterItalic text-base">This is a sample application using Expo Router.</Text> */}
 
       {/* <MapView style={styles.map} /> */}
+
       <Pressable
         className="p-4  rounded-[8px] overflow-hidden bg-black mt-20"
         onPress={() => {
-          handleSubmit();
+          handleSubmitMe();
         }}
       >
-        <Text className="text-primary-50 text-center font-InterSemiBold">Hello</Text>
+        <Text className="text-primary-50 text-center font-InterSemiBold">Press mes´</Text>
       </Pressable>
     </SafeAreaView>
   );
