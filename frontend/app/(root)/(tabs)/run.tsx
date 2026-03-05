@@ -1,15 +1,23 @@
-// import { Text } from "react-native";
-// import { SafeAreaView } from "react-native-safe-area-context";
-import { Redirect } from "expo-router";
+import { Text, StyleSheet } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import MapView from "react-native-maps";
 const Run = () => {
-  return <Redirect href="/signup" />;
-  // return (
-  //   <SafeAreaView>
-  //     <Text className="font-BebasNeue text-4xl">Run page</Text>
-  //     <Text className="font-Inter text-base">This is a sample application using Expo Router.</Text>
-  //     <Text className="font-InterItalic text-base">This is a sample application using Expo Router.</Text>
-  //   </SafeAreaView>
-  // );
+  return (
+    <SafeAreaView>
+      <Text className="font-BebasNeue text-4xl">Run page</Text>
+      <Text className="font-Inter text-base">This is a sample application using Expo Router.</Text>
+      <Text className="font-InterItalic text-base">This is a sample application using Expo Router.</Text>
+      <MapView style={styles.map} />
+    </SafeAreaView>
+  );
 };
-
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  map: {
+    width: "100%",
+    height: "100%",
+  },
+});
 export default Run;
