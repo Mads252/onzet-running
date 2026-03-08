@@ -1,13 +1,13 @@
-import { Text, StyleSheet } from "react-native";
+import TestMap from "@/components/testMap/TestMap";
+import { Text, View, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import MapView from "react-native-maps";
+import TestMap2 from "@/components/testMap/TestMap2";
 const Run = () => {
   return (
-    <SafeAreaView>
-      <Text className="font-BebasNeue text-4xl">Run page</Text>
-      <Text className="font-Inter text-base">This is a sample application using Expo Router.</Text>
-      <Text className="font-InterItalic text-base">This is a sample application using Expo Router.</Text>
-      <MapView style={styles.map} />
+    <SafeAreaView style={styles.container}>
+      <View className="h-full">
+        <TestMap2 />
+      </View>
     </SafeAreaView>
   );
 };
@@ -15,9 +15,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  map: {
-    width: "100%",
-    height: "100%",
+  mapWrapper: {
+    flex: 1,
   },
 });
+
 export default Run;
