@@ -1,6 +1,6 @@
 import { NativeTabs, Icon, Label, Badge } from "expo-router/unstable-native-tabs";
-import { Tabs } from "expo-router";
-import FontAwesome from "@expo/vector-icons/FontAwesome";
+
+import { DynamicColorIOS } from "react-native";
 
 export default function Test() {
   return (
@@ -31,7 +31,20 @@ export default function Test() {
     //   <Tabs.Screen name="profile" options={{ headerShown: false, title: "Profile", tabBarIcon: ({ color }) => <FontAwesome size={28} name="user" color={color} /> }} />
     // </Tabs>
 
-    <NativeTabs>
+    <NativeTabs
+      labelStyle={{
+        // For the text color
+        color: DynamicColorIOS({
+          dark: "white",
+          light: "black",
+        }),
+      }}
+      // For the selected icon color
+      tintColor={DynamicColorIOS({
+        dark: "white",
+        light: "black",
+      })}
+    >
       <NativeTabs.Trigger name="index">
         <Label>Home</Label>
         <Icon sf="house.fill" />

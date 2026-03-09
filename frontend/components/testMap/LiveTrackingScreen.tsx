@@ -34,6 +34,7 @@ export default function LiveTrackingScreen() {
           setRegion((r: any) => ({ ...r, latitude, longitude }));
         },
       );
+      console.log(routeCoords);
 
       return () => sub.remove();
     })();
