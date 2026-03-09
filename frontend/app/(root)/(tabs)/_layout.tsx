@@ -1,67 +1,55 @@
-import { NativeTabs, Icon, Label, Badge } from "expo-router/unstable-native-tabs";
-
-import { DynamicColorIOS } from "react-native";
-
-export default function Test() {
+import { router } from "expo-router";
+import { Tabs, TabList, TabTrigger, TabSlot } from "expo-router/ui";
+import { Pressable, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+export default function TabsLayout() {
   return (
-    // <Tabs
-    //   screenOptions={{
-    //     headerShown: false,
-    //     tabBarActiveTintColor: "#ff6e40",
-    //     tabBarInactiveTintColor: "gray",
-    //     tabBarStyle: {
-    //       backgroundColor: "#191919",
-    //       borderRadius: 20,
-    //       paddingBottom: 0,
-    //       overflow: "hidden",
-    //       marginHorizontal: 20,
-    //       marginBottom: 20,
-    //       height: 78,
-    //       display: "flex",
-    //       justifyContent: "center",
-    //       alignItems: "center",
-    //     },
-    //     tabBarLabelStyle: {
-    //       fontSize: 12,
-    //     },
-    //   }}
-    // >
-    //   <Tabs.Screen name="index" options={{ headerShown: false, title: "Home", tabBarIcon: ({ color }) => <FontAwesome size={28} name="home" color={color} /> }} />
-    //   <Tabs.Screen name="run" options={{ headerShown: false, title: "Run", tabBarIcon: ({ color }) => <FontAwesome size={28} name="map" color={color} /> }} />
-    //   <Tabs.Screen name="profile" options={{ headerShown: false, title: "Profile", tabBarIcon: ({ color }) => <FontAwesome size={28} name="user" color={color} /> }} />
-    // </Tabs>
+    <Tabs>
+      <TabSlot />
 
-    <NativeTabs
-      labelStyle={{
-        // For the text color
-        color: DynamicColorIOS({
-          dark: "white",
-          light: "black",
-        }),
-      }}
-      // For the selected icon color
-      tintColor={DynamicColorIOS({
-        dark: "white",
-        light: "black",
-      })}
-    >
-      <NativeTabs.Trigger name="index">
-        <Label>Home</Label>
-        <Icon sf="house.fill" />
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="run">
-        <Icon sf="figure.run" />
-        <Label>Run</Label>
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="profile">
-        <Icon sf="person.crop.circle" />
-        <Label>Profile</Label>
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="test">
-        <Icon sf="0.square" />
-        <Label>Test</Label>
-        <Badge>+3</Badge>
-      </NativeTabs.Trigger>
-    </NativeTabs>
+      <TabList
+        style={{
+          flexDirection: "row",
+          backgroundColor: "#191919",
+          borderRadius: 20,
+          marginHorizontal: 20,
+          marginBottom: 20,
+          height: 78,
+          alignItems: "center",
+          justifyContent: "space-around",
+        }}
+      >
+        <TabTrigger name="home" href="/">
+          <View style={{ alignItems: "center" }}>
+            <Ionicons name="home-outline" size={22} color="white" />
+            <Text style={{ fontSize: 12, color: "gray" }}>Home</Text>
+          </View>
+        </TabTrigger>
+
+        <Pressable onPress={() => router.push("/run")}>
+          <View
+            style={{
+              width: 56,
+              height: 56,
+              borderRadius: 28,
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <View style={{ alignItems: "center" }}>
+              <Ionicons name="walk-outline" size={22} color="white" />
+              <Text style={{ fontSize: 12, color: "gray" }}>Run</Text>
+            </View>
+          </View>
+        </Pressable>
+
+        <TabTrigger name="profile" href="/profile">
+          <View style={{ alignItems: "center" }}>
+            <Ionicons name="person-outline" size={22} color="white" />
+            <Text style={{ fontSize: 12, color: "gray" }}>Profile</Text>
+          </View>
+        </TabTrigger>
+      </TabList>
+    </Tabs>
   );
 }
