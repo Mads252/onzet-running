@@ -2,11 +2,12 @@ import { router, usePathname } from "expo-router";
 import { Tabs, TabList, TabTrigger, TabSlot } from "expo-router/ui";
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-
+import TabsContainer from "@/components/tabs/TabsContainer";
 export default function TabsLayout() {
   const pathname = usePathname();
   const profileFocused = pathname === "/profile";
   const homeFocused = pathname === "/";
+  const runFocused = pathname === "/run";
   return (
     <Tabs>
       <TabSlot />
@@ -24,48 +25,15 @@ export default function TabsLayout() {
         }}
       >
         <TabTrigger name="home" href="/">
-          <View style={{ alignItems: "center" }}>
-            <Ionicons name="home-outline" size={22} color={homeFocused ? "white" : "gray"} />
-            <Text
-              style={{
-                fontSize: 12,
-                color: homeFocused ? "white" : "gray",
-              }}
-            >
-              Home
-            </Text>
-          </View>
+          <TabsContainer pathname={homeFocused} iconName="home-outline" tabText="Home" />
         </TabTrigger>
 
         <Pressable onPress={() => router.push("/run")}>
-          <View
-            style={{
-              width: 56,
-              height: 56,
-              borderRadius: 28,
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <View style={{ alignItems: "center" }}>
-              <Ionicons name="walk-outline" size={22} color="white" />
-              <Text style={{ fontSize: 12, color: "gray" }}>Run</Text>
-            </View>
-          </View>
+          <TabsContainer pathname={runFocused} iconName="walk-outline" tabText="Run" />
         </Pressable>
 
         <TabTrigger name="profile" href="/profile">
-          <View style={{ alignItems: "center" }}>
-            <Ionicons name="person-outline" size={22} color={profileFocused ? "white" : "gray"} />
-            <Text
-              style={{
-                fontSize: 12,
-                color: profileFocused ? "white" : "gray",
-              }}
-            >
-              Profile
-            </Text>
-          </View>
+          <TabsContainer pathname={profileFocused} iconName="person-outline" tabText="Profile" />
         </TabTrigger>
       </TabList>
     </Tabs>
