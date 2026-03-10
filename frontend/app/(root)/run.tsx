@@ -1,11 +1,27 @@
 import { View, StyleSheet, Pressable, Text } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import LiveTrackingScreen from "@/components/testMap/LiveTrackingScreen";
 import { router } from "expo-router";
 const Run = () => {
   return (
     <View style={styles.container}>
-      <View className=" absolute top-10 left-5 right-0 z-10 p-4 flex-row ">
+      <View className=" absolute bottom-10 left-10 right-0 z-10 p-4 flex-row gap-2 ">
+        <View className="  z-10 p-4 flex-row bg-amber-500 rounded-lg ">
+          <Pressable onPress={() => console.log("start run")}>
+            <Text>Start Run</Text>
+          </Pressable>
+        </View>
+        <View className="  z-10 p-4 flex-row bg-amber-500 rounded-lg ">
+          <Pressable onPress={() => console.log("pause run")}>
+            <Text>Pause run</Text>
+          </Pressable>
+        </View>
+        <View className="  z-10 p-4 flex-row bg-amber-500 rounded-lg ">
+          <Pressable onPress={() => console.log("stop run")}>
+            <Text>Stop run</Text>
+          </Pressable>
+        </View>
+      </View>
+      <View className=" absolute top-12 left-5  z-10 p-4 flex-row bg-red-500 rounded-lg ">
         <Pressable onPress={() => router.back()}>
           <Text>Close</Text>
         </Pressable>
