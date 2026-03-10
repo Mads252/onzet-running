@@ -1,8 +1,12 @@
-import { router } from "expo-router";
+import { router, usePathname } from "expo-router";
 import { Tabs, TabList, TabTrigger, TabSlot } from "expo-router/ui";
 import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+
 export default function TabsLayout() {
+  const pathname = usePathname();
+  const profileFocused = pathname === "/profile";
+  const homeFocused = pathname === "/";
   return (
     <Tabs>
       <TabSlot />
@@ -21,8 +25,15 @@ export default function TabsLayout() {
       >
         <TabTrigger name="home" href="/">
           <View style={{ alignItems: "center" }}>
-            <Ionicons name="home-outline" size={22} color="white" />
-            <Text style={{ fontSize: 12, color: "gray" }}>Home</Text>
+            <Ionicons name="home-outline" size={22} color={homeFocused ? "white" : "gray"} />
+            <Text
+              style={{
+                fontSize: 12,
+                color: homeFocused ? "white" : "gray",
+              }}
+            >
+              Home
+            </Text>
           </View>
         </TabTrigger>
 
@@ -45,8 +56,15 @@ export default function TabsLayout() {
 
         <TabTrigger name="profile" href="/profile">
           <View style={{ alignItems: "center" }}>
-            <Ionicons name="person-outline" size={22} color="white" />
-            <Text style={{ fontSize: 12, color: "gray" }}>Profile</Text>
+            <Ionicons name="person-outline" size={22} color={profileFocused ? "white" : "gray"} />
+            <Text
+              style={{
+                fontSize: 12,
+                color: profileFocused ? "white" : "gray",
+              }}
+            >
+              Profile
+            </Text>
           </View>
         </TabTrigger>
       </TabList>
