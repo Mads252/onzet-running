@@ -5,7 +5,7 @@ import { router } from "expo-router";
 import { useRecordRun } from "@/hooks/recordRun";
 
 const Run = () => {
-  const { region, routeCoords, isTracking, runStatus, hasPermission, startRun, pauseRun, resumeRun, stopRun } = useRecordRun();
+  const { region, isTracking, runStatus, hasPermission, sessionPath, startRun, pauseRun, resumeRun, stopRun } = useRecordRun();
 
   return (
     <View style={styles.container}>
@@ -33,7 +33,7 @@ const Run = () => {
       </View>
 
       <View className="h-full">
-        <LiveTrackingScreen region={region} routeCoords={routeCoords} />
+        <LiveTrackingScreen region={region} routeCoords={sessionPath} />
       </View>
     </View>
   );
