@@ -23,13 +23,15 @@ export const getDistanceInKm = (start: Coordinate, end: Coordinate): number => {
   return earthRadiusKm * c;
 };
 
-export const getTotalDistanceInKm = (locations: Coordinate[]): number => {
-  if (locations.length < 2) return 0;
-
+export const getTotalDistanceInKm = (locations: Coordinate[][]): number => {
   let total = 0;
 
-  for (let i = 1; i < locations.length; i++) {
-    total += getDistanceInKm(locations[i - 1], locations[i]);
+  for (const segment of locations) {
+    if (segment.length < 2) continue;
+
+    for (let i = 1; i < segment.length; i++) {
+      total += getDistanceInKm(segment[i - 1], segment[i]);
+    }
   }
 
   return total;

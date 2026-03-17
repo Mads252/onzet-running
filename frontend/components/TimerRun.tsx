@@ -1,16 +1,15 @@
 import { View, Text } from "react-native";
 import { formatElapsedTime } from "@/hooks/trackingNumber";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef } from "react";
 type CounterMeasurements = {
   isTracking: boolean;
+  setElapsedSeconds: React.Dispatch<React.SetStateAction<number>>;
+  elapsedSeconds: number;
 };
-const TimerRun = ({ isTracking }: CounterMeasurements) => {
-  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+const TimerRun = ({ isTracking, setElapsedSeconds, elapsedSeconds }: CounterMeasurements) => {
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   useEffect(() => {
-    console.log("what is Tracking", isTracking);
     if (isTracking) {
-      console.log("True");
       intervalRef.current = setInterval(() => {
         setElapsedSeconds((prev) => prev + 1);
       }, 1000);

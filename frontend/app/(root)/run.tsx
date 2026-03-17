@@ -1,12 +1,11 @@
 import { View, StyleSheet, Pressable, Text } from "react-native";
 import LiveTrackingScreen from "@/components/testMap/LiveTrackingScreen";
 import { router } from "expo-router";
-import RunTrackerExample from "@/hooks/RunTrackerExample";
 import { useRecordRun } from "@/hooks/recordRun";
-import TimerRun from "@/components/TimerRun";
+import AllTackersInOne from "@/components/AllTackersInOne";
 
 const Run = () => {
-  const { region, isTracking, runStatus, hasPermission, sessionPath, startRun, pauseRun, resumeRun, stopRun } = useRecordRun();
+  const { region, isTracking, runStatus, hasPermission, routeSegments, sessionPath, startRun, pauseRun, resumeRun, stopRun } = useRecordRun();
 
   return (
     <View style={styles.container}>
@@ -33,9 +32,9 @@ const Run = () => {
           <Text>Close</Text>
         </Pressable>
       </View>
-      {/* <RunTrackerExample /> */}
+
       <View className=" absolute bottom-32 left-10 right-0 z-10 p-4 flex-row gap-2 ">
-        <TimerRun isTracking={isTracking} />
+        <AllTackersInOne routeSegments={routeSegments} isTracking={isTracking} />
       </View>
       <View className="h-full">
         <LiveTrackingScreen region={region} routeCoords={sessionPath} />

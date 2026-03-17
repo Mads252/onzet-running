@@ -185,5 +185,6 @@ export function useRecordRun() {
     resumeRun,
     stopRun,
     sessionPath,
+    routeSegments,
   };
 }
