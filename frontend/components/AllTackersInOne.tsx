@@ -2,7 +2,7 @@ import { View } from "react-native";
 import DistanceRun from "./DistanceRun";
 import TimerRun from "./TimerRun";
 import PaceRun from "./PaceRun";
-import { getTotalDistanceInKm } from "@/hooks/trackingNumber";
+import { getTotalDistanceInKm } from "@/hooks/useRunMetrics";
 import { useState } from "react";
 type Coordinate = {
   latitude: number;

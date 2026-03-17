@@ -1,7 +1,7 @@
 import { View, StyleSheet, Pressable, Text } from "react-native";
 import LiveTrackingScreen from "@/components/testMap/LiveTrackingScreen";
 import { router } from "expo-router";
-import { useRecordRun } from "@/hooks/recordRun";
+import { useRecordRun } from "@/hooks/useRecordRunTracking";
 import AllTackersInOne from "@/components/AllTackersInOne";
 
 const Run = () => {

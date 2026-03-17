@@ -1,5 +1,5 @@
 import { View, Text } from "react-native";
-import { formatElapsedTime } from "@/hooks/trackingNumber";
+import { formatElapsedTime } from "@/hooks/useRunMetrics";
 import { useEffect, useRef } from "react";
 type CounterMeasurements = {
   isTracking: boolean;

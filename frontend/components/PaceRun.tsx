@@ -1,5 +1,5 @@
 import { View, Text } from "react-native";
-import { getPaceInMinPerKm, formatPace } from "@/hooks/trackingNumber";
+import { getPaceInMinPerKm, formatPace } from "@/hooks/useRunMetrics";
 type PaceRunProps = {
   totalRunDistance: number;
   elapsedSeconds: number;
