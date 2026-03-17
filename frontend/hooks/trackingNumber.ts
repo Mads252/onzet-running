@@ -1,0 +1,64 @@
+type Coordinate = {
+  latitude: number;
+  longitude: number;
+};
+
+const toRadians = (degrees: number): number => {
+  return (degrees * Math.PI) / 180;
+};
+
+export const getDistanceInKm = (start: Coordinate, end: Coordinate): number => {
+  const earthRadiusKm = 6371;
+
+  const dLat = toRadians(end.latitude - start.latitude);
+  const dLon = toRadians(end.longitude - start.longitude);
+
+  const lat1 = toRadians(start.latitude);
+  const lat2 = toRadians(end.latitude);
+
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
+
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+  return earthRadiusKm * c;
+};
+
+export const getTotalDistanceInKm = (locations: Coordinate[]): number => {
+  if (locations.length < 2) return 0;
+
+  let total = 0;
+
+  for (let i = 1; i < locations.length; i++) {
+    total += getDistanceInKm(locations[i - 1], locations[i]);
+  }
+
+  return total;
+};
+
+export const getPaceInMinPerKm = (distanceKm: number, elapsedSeconds: number): number => {
+  if (distanceKm <= 0) return 0;
+  return elapsedSeconds / 60 / distanceKm;
+};
+
+export const formatPace = (paceMinPerKm: number): string => {
+  if (!isFinite(paceMinPerKm) || paceMinPerKm <= 0) {
+    return "--:-- /km";
+  }
+
+  const minutes = Math.floor(paceMinPerKm);
+  const seconds = Math.round((paceMinPerKm - minutes) * 60);
+
+  if (seconds === 60) {
+    return `${minutes + 1}:00 /km`;
+  }
+
+  return `${minutes}:${seconds.toString().padStart(2, "0")} /km`;
+};
+
+export const formatElapsedTime = (elapsedSeconds: number): string => {
+  const hours = Math.floor(elapsedSeconds / 3600);
+  const minutes = Math.floor((elapsedSeconds % 3600) / 60);
+  const seconds = elapsedSeconds % 60;
+
+  return `${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+};
