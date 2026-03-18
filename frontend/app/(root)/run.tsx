@@ -1,4 +1,5 @@
 import { View, StyleSheet, Pressable, Text } from "react-native";
+import { Image } from "expo-image";
 import LiveTrackingScreen from "@/components/testMap/LiveTrackingScreen";
 import { router } from "expo-router";
 import { useRecordRun } from "@/hooks/useRecordRunTracking";
@@ -26,14 +27,13 @@ const Run = () => {
           </Pressable>
         </View>
       </View>
-
-      <View className=" absolute top-12 left-5  z-10 p-4 flex-row bg-red-500 rounded-lg ">
+      <View className=" absolute top-12 left-5 border-primary-600 border-2  z-10 p-2 flex-row bg-extra-dark rounded-full ">
         <Pressable onPress={() => router.back()}>
-          <Text>Close</Text>
+          <Image source={require("@/assets/icons/arrowBack.svg")} placeholder={"Go Back"} contentFit="cover" transition={1000} style={{ width: 25, height: 25 }} />
         </Pressable>
       </View>
 
-      <View className="absolute bottom-32 self-center z-10 flex-row gap-2 w-fit ">
+      <View className="absolute bottom-32 self-center z-10 flex-row gap-2 w-fit mx-4">
         <AllTackersInOne routeSegments={routeSegments} isTracking={isTracking} />
       </View>
       <View className="h-full">

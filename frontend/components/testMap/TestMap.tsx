@@ -44,7 +44,7 @@ const TestMap = () => {
         <Marker pinColor="orange" coordinate={routeCoordinates[routeCoordinates.length - 1] || region}>
           <CustomMarker />
         </Marker>
-        <Polyline coordinates={[{ latitude: 52.5200066, longitude: 13.404954 }, ...routeCoordinates]} strokeColor={"#FF0000"} strokeWidth={4} lineDashPattern={[1]} />
+        <Polyline coordinates={[{ latitude: 52.5200066, longitude: 13.404954 }, ...routeCoordinates]} strokeColor={"#852170"} strokeWidth={4} lineDashPattern={[1]} />
 
         {/* <Marker pinColor="orange" image={require("@/assets/images/icon.jpg")} coordinate={region} /> */}
       </MapView>

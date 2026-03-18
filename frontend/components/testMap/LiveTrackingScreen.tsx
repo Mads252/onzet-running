@@ -1,6 +1,8 @@
 import React from "react";
 import { View, StyleSheet } from "react-native";
-import MapView, { Marker, Polyline } from "react-native-maps";
+import MapView, { Marker, PROVIDER_GOOGLE, Polyline } from "react-native-maps";
+import CustomMarker from "./CustomMarker";
+import { MapStyleDark } from "./mapStyle";
 
 type LiveTrackingScreenProps = {
   region: {
@@ -21,10 +23,12 @@ export default function LiveTrackingScreen({ region, routeCoords }: LiveTracking
 
   return (
     <View style={styles.container}>
-      <MapView style={styles.map} region={region}>
+      <MapView style={styles.map} region={region} customMapStyle={MapStyleDark} provider={PROVIDER_GOOGLE}>
         <>
-          <Polyline coordinates={routeCoords} strokeWidth={4} strokeColor="#007AFF" />
-          <Marker coordinate={region} title="You" />
+          <Polyline coordinates={routeCoords} strokeWidth={6} strokeColors={["#852170", "#CF414B"]} lineCap={"round"} lineJoin={"round"} />
+          <Marker coordinate={region} title="You">
+            <CustomMarker />
+          </Marker>
         </>
       </MapView>
     </View>

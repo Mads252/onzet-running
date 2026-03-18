@@ -51,10 +51,10 @@ export const formatPace = (paceMinPerKm: number): string => {
   const seconds = Math.round((paceMinPerKm - minutes) * 60);
 
   if (seconds === 60) {
-    return `${minutes + 1}:00 /km`;
+    return `${minutes + 1}:00`;
   }
 
-  return `${minutes}:${seconds.toString().padStart(2, "0")} /km`;
+  return `${minutes}:${seconds.toString().padStart(2, "0")}`;
 };
 
 export const formatElapsedTime = (elapsedSeconds: number): string => {
