@@ -22,6 +22,24 @@ export const getDistanceInKm = (start: Coordinate, end: Coordinate): number => {
 
   return earthRadiusKm * c;
 };
+// This getDistanceInMeters is only used at the moment for
+// trying to prevent gps jumps, might remove later and just
+// use the one with km or another one
+export const getDistanceInMeters = (start: Coordinate, end: Coordinate): number => {
+  const earthRadiusM = 6371000;
+
+  const dLat = toRadians(end.latitude - start.latitude);
+  const dLon = toRadians(end.longitude - start.longitude);
+
+  const lat1 = toRadians(start.latitude);
+  const lat2 = toRadians(end.latitude);
+
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
+
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+  return earthRadiusM * c;
+};
 
 export const getTotalDistanceInKm = (locations: Coordinate[][]): number => {
   let total = 0;

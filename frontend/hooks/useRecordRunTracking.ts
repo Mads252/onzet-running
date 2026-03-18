@@ -1,6 +1,6 @@
 import * as Location from "expo-location";
 import { useEffect, useRef, useState } from "react";
-
+import { getDistanceInMeters } from "@/hooks/useRunMetrics";
 type Region = {
   latitude: number;
   longitude: number;
@@ -63,8 +63,8 @@ export function useRecordRun() {
       setRegion({
         latitude,
         longitude,
-        latitudeDelta: 0.01,
-        longitudeDelta: 0.01,
+        latitudeDelta: 0.02,
+        longitudeDelta: 0.02,
       });
     }
 
@@ -79,15 +79,17 @@ export function useRecordRun() {
   async function beginTracking() {
     subRef.current = await Location.watchPositionAsync(
       {
-        accuracy: Location.Accuracy.High,
-        timeInterval: 2000,
-        distanceInterval: 3,
+        accuracy: Location.Accuracy.BestForNavigation,
+        timeInterval: 3000,
+        distanceInterval: 5,
       },
       (pos) => {
         // New latitude & longitude
-        const { latitude, longitude } = pos.coords;
+        const { latitude, longitude, accuracy } = pos.coords;
         const newCoord = { latitude, longitude };
-
+        if (typeof accuracy === "number" && accuracy > 20) {
+          return;
+        }
         setSessionPath((prev) => [...prev, newCoord]);
         if (runStatusRef.current === "running") {
           setRouteSegments((prev) => {
@@ -98,6 +100,24 @@ export function useRecordRun() {
             const updated = [...prev];
             const lastSegment = updated[updated.length - 1];
 
+            // this const and all the things in this if statement is only made
+            // to try reducing the glitch/jumping gps points
+            // this need a update, because it´s not that great
+            // and might need to handle it with a different number
+            // like maybe the pace or adjust the distance
+            const lastCoord = lastSegment[lastSegment.length - 1];
+            if (lastCoord) {
+              console.log("Call me");
+              const distance = getDistanceInMeters(lastCoord, newCoord);
+              if (distance < 5) {
+                return prev;
+              }
+
+              if (distance > 50) {
+                return prev;
+              }
+            }
+
             updated[updated.length - 1] = [...lastSegment, newCoord];
 
             return updated;
@@ -107,8 +127,8 @@ export function useRecordRun() {
         setRegion((prev) => ({
           latitude,
           longitude,
-          latitudeDelta: prev?.latitudeDelta ?? 0.01,
-          longitudeDelta: prev?.longitudeDelta ?? 0.01,
+          latitudeDelta: prev?.latitudeDelta ?? 0.02,
+          longitudeDelta: prev?.longitudeDelta ?? 0.02,
         }));
       },
     );

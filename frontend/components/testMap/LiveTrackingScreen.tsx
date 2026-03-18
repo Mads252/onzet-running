@@ -23,9 +23,9 @@ export default function LiveTrackingScreen({ region, routeCoords }: LiveTracking
 
   return (
     <View style={styles.container}>
-      <MapView style={styles.map} region={region} customMapStyle={MapStyleDark} provider={PROVIDER_GOOGLE}>
+      <MapView style={styles.map} initialRegion={region} customMapStyle={MapStyleDark} provider={PROVIDER_GOOGLE}>
         <>
-          <Polyline coordinates={routeCoords} strokeWidth={6} strokeColors={["#852170", "#CF414B"]} lineCap={"round"} lineJoin={"round"} />
+          <Polyline coordinates={routeCoords} strokeWidth={6} strokeColors={["#852170", "#CF414B"]} />
           <Marker coordinate={region} title="You">
             <CustomMarker />
           </Marker>
