@@ -1,7 +1,7 @@
 import { View } from "react-native";
-import DistanceRun from "./DistanceRun";
-import TimerRun from "./TimerRun";
-import PaceRun from "./PaceRun";
+import DistanceRun from "@/components/runCounter/DistanceRun";
+import TimerRun from "@/components/runCounter/TimerRun";
+import PaceRun from "@/components/runCounter/PaceRun";
 import { getTotalDistanceInKm } from "@/hooks/useRunMetrics";
 import { useState } from "react";
 type Coordinate = {
@@ -17,7 +17,7 @@ const AllTackersInOne = ({ routeSegments, isTracking }: DistanceRunProps) => {
   const totalRunDistance = getTotalDistanceInKm(routeSegments);
   const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
   return (
-    <View className=" flex flex-row gap-2">
+    <View className=" bg-extra-dark rounded-full p-6 flex flex-row gap-2">
       <DistanceRun totalRunDistance={totalRunDistance} />
       <TimerRun isTracking={isTracking} setElapsedSeconds={setElapsedSeconds} elapsedSeconds={elapsedSeconds} />
       <PaceRun totalRunDistance={totalRunDistance} elapsedSeconds={elapsedSeconds} />

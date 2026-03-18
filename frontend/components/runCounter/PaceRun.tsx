@@ -1,5 +1,5 @@
-import { View, Text } from "react-native";
 import { getPaceInMinPerKm, formatPace } from "@/hooks/useRunMetrics";
+import RunCounterContainer from "@/components/runCounter/RunCounterContainer";
 type PaceRunProps = {
   totalRunDistance: number;
   elapsedSeconds: number;
@@ -7,11 +7,7 @@ type PaceRunProps = {
 const PaceRun = ({ totalRunDistance, elapsedSeconds }: PaceRunProps) => {
   const pace = getPaceInMinPerKm(totalRunDistance, elapsedSeconds);
 
-  return (
-    <View className="z-10 p-4 flex-row bg-amber-500 rounded-lg">
-      <Text>{formatPace(pace)}</Text>
-    </View>
-  );
+  return <RunCounterContainer trackingNumber={formatPace(pace)} title={"Avg. pace (/km)"} />;
 };
 
 export default PaceRun;

@@ -44,7 +44,7 @@ export const getPaceInMinPerKm = (distanceKm: number, elapsedSeconds: number): n
 
 export const formatPace = (paceMinPerKm: number): string => {
   if (!isFinite(paceMinPerKm) || paceMinPerKm <= 0) {
-    return "--:-- /km";
+    return "--:--";
   }
 
   const minutes = Math.floor(paceMinPerKm);
@@ -62,5 +62,11 @@ export const formatElapsedTime = (elapsedSeconds: number): string => {
   const minutes = Math.floor((elapsedSeconds % 3600) / 60);
   const seconds = elapsedSeconds % 60;
 
-  return `${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+  // If 1 hour or more → show HH:MM:SS
+  if (hours > 0) {
+    return `${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+  }
+
+  // Otherwise → show MM:SS
+  return `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
 };

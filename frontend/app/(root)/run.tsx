@@ -2,7 +2,7 @@ import { View, StyleSheet, Pressable, Text } from "react-native";
 import LiveTrackingScreen from "@/components/testMap/LiveTrackingScreen";
 import { router } from "expo-router";
 import { useRecordRun } from "@/hooks/useRecordRunTracking";
-import AllTackersInOne from "@/components/AllTackersInOne";
+import AllTackersInOne from "@/components/runCounter/AllTackersInOne";
 
 const Run = () => {
   const { region, isTracking, runStatus, hasPermission, routeSegments, sessionPath, startRun, pauseRun, resumeRun, stopRun } = useRecordRun();
@@ -33,7 +33,7 @@ const Run = () => {
         </Pressable>
       </View>
 
-      <View className=" absolute bottom-32 left-10 right-0 z-10 p-4 flex-row gap-2 ">
+      <View className="absolute bottom-32 self-center z-10 flex-row gap-2 w-fit ">
         <AllTackersInOne routeSegments={routeSegments} isTracking={isTracking} />
       </View>
       <View className="h-full">

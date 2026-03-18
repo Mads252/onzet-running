@@ -1,6 +1,6 @@
-import { View, Text } from "react-native";
 import { formatElapsedTime } from "@/hooks/useRunMetrics";
 import { useEffect, useRef } from "react";
+import RunCounterContainer from "@/components/runCounter/RunCounterContainer";
 type CounterMeasurements = {
   isTracking: boolean;
   setElapsedSeconds: React.Dispatch<React.SetStateAction<number>>;
@@ -24,11 +24,7 @@ const TimerRun = ({ isTracking, setElapsedSeconds, elapsedSeconds }: CounterMeas
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
   }, [isTracking]);
-  return (
-    <View className="z-10 p-4 flex-row bg-amber-500 rounded-lg">
-      <Text>{formatElapsedTime(elapsedSeconds)}</Text>
-    </View>
-  );
+  return <RunCounterContainer trackingNumber={formatElapsedTime(elapsedSeconds)} title={"Time"} />;
 };
 
 export default TimerRun;

@@ -27,6 +27,9 @@ module.exports = {
           950: "#111111",
           1000: "#1A1A1A",
         },
+        extra: {
+          dark: "#191919",
+        },
 
         accent: {
           primary_accent: "#852170",
