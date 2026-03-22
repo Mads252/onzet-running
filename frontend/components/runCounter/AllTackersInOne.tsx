@@ -1,5 +1,6 @@
 import { View } from "react-native";
 import DistanceRun from "@/components/runCounter/DistanceRun";
+
 import TimerRun from "@/components/runCounter/TimerRun";
 import PaceRun from "@/components/runCounter/PaceRun";
 import { getTotalDistanceInKm } from "@/hooks/useRunMetrics";
