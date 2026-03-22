@@ -1,6 +1,6 @@
 import { View, Pressable, Text } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
-
+import { router } from "expo-router";
 type RunActions = {
   isTracking: boolean;
   runStatus: string;
@@ -23,7 +23,7 @@ const RunActionsContainer = ({ runStatus, isTracking, pauseRun, resumeRun, start
         >
           <View className="  z-10 p-4 flex-row rounded-lg  text-center ">
             <Pressable className="w-full" onPress={() => startRun()}>
-              <Text className="text-primary-50 text-center font-InterSemiBold ">Start Run</Text>
+              <Text className="text-primary-50 text-center text-lg font-InterSemiBold py-1">Start Run</Text>
             </Pressable>
           </View>
         </LinearGradient>
@@ -39,15 +39,20 @@ const RunActionsContainer = ({ runStatus, isTracking, pauseRun, resumeRun, start
         >
           <View className="  z-10 p-4 flex-row rounded-lg flex-1 ">
             <Pressable className="w-full" onPress={isTracking ? pauseRun : resumeRun}>
-              <Text className="text-primary-50 text-center font-InterSemiBold">{isTracking ? "Pause Run" : "Resume Run"}</Text>
+              <Text className="text-primary-50 text-center text-lg font-InterSemiBold py-1">{isTracking ? "Pause Run" : "Resume Run"}</Text>
             </Pressable>
           </View>
         </LinearGradient>
       )}
       {runStatus === "paused" && (
         <View className="z-10 p-4 flex-row bg-primary-500 rounded-full ">
-          <Pressable onPress={() => stopRun()}>
-            <Text className="text-primary-50 text-center font-InterSemiBold">Stop run</Text>
+          <Pressable
+            onPress={async () => {
+              await stopRun();
+              router.push("/endRun");
+            }}
+          >
+            <Text className="text-primary-50 text-center text-lg font-InterSemiBold py-1">Stop run</Text>
           </Pressable>
         </View>
       )}

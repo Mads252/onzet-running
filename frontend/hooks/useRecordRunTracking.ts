@@ -1,6 +1,7 @@
 import * as Location from "expo-location";
 import { useEffect, useRef, useState } from "react";
 import { getDistanceInMeters } from "@/hooks/useRunMetrics";
+
 type Region = {
   latitude: number;
   longitude: number;
@@ -188,9 +189,9 @@ export function useRecordRun() {
   async function stopRun() {
     subRef.current?.remove();
     subRef.current = null;
-    runStatusRef.current = "idle";
+    runStatusRef.current = "paused";
     setIsTracking(false);
-    setRunStatus("idle");
+    setRunStatus("paused");
     setSessionPath([]);
     setRouteSegments([]);
   }

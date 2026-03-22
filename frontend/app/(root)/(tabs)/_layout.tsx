@@ -1,6 +1,6 @@
 import { router, usePathname } from "expo-router";
 import { Tabs, TabList, TabTrigger, TabSlot } from "expo-router/ui";
-import { Pressable, Text, View } from "react-native";
+import { Pressable } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import TabsContainer from "@/components/tabs/TabsContainer";
 export default function TabsLayout() {
@@ -16,7 +16,7 @@ export default function TabsLayout() {
         style={{
           flexDirection: "row",
           backgroundColor: "#191919",
-          borderRadius: 20,
+          borderRadius: 200,
           marginHorizontal: 20,
           marginBottom: 20,
           height: 78,

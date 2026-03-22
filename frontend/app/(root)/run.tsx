@@ -12,7 +12,7 @@ const Run = () => {
 
   return (
     <View style={styles.container}>
-      <View className=" absolute bottom-0  w-full z-10 px-8 py-10  bg-extra-dark ">
+      <View className=" absolute bottom-0  w-full z-10 px-8 py-9  bg-extra-dark ">
         <RunActionsContainer runStatus={runStatus} isTracking={isTracking} startRun={startRun} pauseRun={pauseRun} resumeRun={resumeRun} stopRun={stopRun} />
       </View>
       <View className=" absolute top-12 left-5 border-primary-600 border-2  z-10 p-2 flex-row bg-extra-dark rounded-full ">
