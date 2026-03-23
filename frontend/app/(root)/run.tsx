@@ -1,4 +1,4 @@
-import { View, StyleSheet, Pressable, Text } from "react-native";
+import { View, StyleSheet, Pressable } from "react-native";
 import { Image } from "expo-image";
 
 import LiveTrackingScreen from "@/components/testMap/LiveTrackingScreen";

@@ -1,5 +1,5 @@
 export async function PostRun() {
-  const res = await fetch("http://localhost:3000/login", {
+  const res = await fetch("http://localhost:3000/run-result", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify("run data"),

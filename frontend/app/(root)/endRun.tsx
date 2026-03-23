@@ -10,10 +10,12 @@ const EndRun = () => {
           <Image source={require("@/assets/icons/arrowBack.svg")} placeholder={"Go Back"} contentFit="cover" transition={1000} style={{ width: 25, height: 25 }} />
         </Pressable>
       </View>
-      <Text>End of run</Text>
-      <Pressable className="p-5" onPress={() => router.dismissAll()}>
-        <Text>Uploade Run</Text>
-      </Pressable>
+      <View className="flex justify-center justify-items-center h-full w-full items-center">
+        <Text>End of run</Text>
+        <Pressable className="p-5 bg-accent-primary_accent rounded-full" onPress={() => router.dismissAll()}>
+          <Text className=" text-primary-50 font-InterSemiBold">Uploade Run</Text>
+        </Pressable>
+      </View>
     </SafeAreaView>
   );
 };

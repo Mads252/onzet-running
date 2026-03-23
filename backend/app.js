@@ -37,22 +37,7 @@ app.get("/users", async (_req, res) => {
   }
 });
 
-app.get("/getUserInSession", async (req, res) => {
-  try {
-    const authHeader = req.headers.authorization;
-    const token = authHeader?.split(" ")[1];
-    const decoded = jwtVerifyToken(token);
-    if (!decoded) {
-      return res.status(401).json({ message: "Unauthorized" });
-    }
-    const userId = decoded.userId;
-    const [userInfo] = await db.query("SELECT `user_username`, `user_firstName`, `user_lastName` FROM `users` WHERE user_pk = ?", [userId]);
-    return res.json({ user: userInfo });
-  } catch (err) {
-    console.error("Error fetching user in session:", err);
-    return res.status(500).json({ error: "Internal Server Error" });
-  }
-});
+// ################### Login, Signup #####################
 
 app.post("/login", async (req, res) => {
   try {
@@ -113,6 +98,25 @@ app.post("/signup", async (req, res) => {
     return res.status(500).json({
       error: error?.message ?? "Something went wrong test",
     });
+  }
+});
+
+// ############# Sessions, Tokens ###############
+
+app.get("/getUserInSession", async (req, res) => {
+  try {
+    const authHeader = req.headers.authorization;
+    const token = authHeader?.split(" ")[1];
+    const decoded = jwtVerifyToken(token);
+    if (!decoded) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+    const userId = decoded.userId;
+    const [userInfo] = await db.query("SELECT `user_username`, `user_firstName`, `user_lastName` FROM `users` WHERE user_pk = ?", [userId]);
+    return res.json({ user: userInfo });
+  } catch (err) {
+    console.error("Error fetching user in session:", err);
+    return res.status(500).json({ error: "Internal Server Error" });
   }
 });
 
@@ -178,5 +182,24 @@ app.post("/refreshToken", async (req, res) => {
     console.error("Error refreshing token:", error);
 
     return res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+// ################### Run result stats ###########################
+
+app.post("run-result", async (req, res) => {
+  try {
+    const authHeader = req.headers.authorization;
+    const token = authHeader?.split(" ")[1];
+    const decoded = jwtVerifyToken(token);
+    if (!decoded) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+    const userId = decoded.userId;
+    const { runResult } = req.body;
+    const [fetcjRunRsult] = await db.query("", []);
+  } catch {
+    console.log("Run failed to be saved:", res);
+    return res.status(500).json({ error: "Run result failed" });
   }
 });
