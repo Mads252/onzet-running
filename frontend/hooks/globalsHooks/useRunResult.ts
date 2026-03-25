@@ -3,9 +3,10 @@ import { create } from "zustand";
 type RunData = {
   totalRunDistance: number;
   elapsedSeconds: number;
-  pace: number;
-  //   startedAt:string;
-  //   endedAt:string;
+  //   paceTime: string;
+  paceTime: number | null;
+  startedAt: number;
+  endedAt: number;
 };
 
 type RunStore = {

@@ -59,6 +59,10 @@ export const getPaceInMinPerKm = (distanceKm: number, elapsedSeconds: number): n
   if (distanceKm <= 0) return 0;
   return elapsedSeconds / 60 / distanceKm;
 };
+// export const getPaceSecondsPerKm = (distanceKm: number, elapsedSeconds: number): number | null => {
+//   if (distanceKm <= 0.01) return null; // avoid noise early
+//   return Math.round(elapsedSeconds / distanceKm);
+// };
 
 export const formatPace = (paceMinPerKm: number): string => {
   if (!isFinite(paceMinPerKm) || paceMinPerKm <= 0) {

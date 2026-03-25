@@ -2,7 +2,10 @@ import { View, Text, Pressable } from "react-native";
 import { router } from "expo-router";
 import { Image } from "expo-image";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useRunResult } from "@/hooks/globalsHooks/useRunResult";
+
 const EndRun = () => {
+  const { runData } = useRunResult();
   return (
     <SafeAreaView>
       <View className=" absolute top-12 left-5 border-primary-600 border-2  z-10 p-2 flex-row bg-extra-dark rounded-full ">
@@ -12,7 +15,13 @@ const EndRun = () => {
       </View>
       <View className="flex justify-center justify-items-center h-full w-full items-center">
         <Text>End of run</Text>
-        <Pressable className="p-5 bg-accent-primary_accent rounded-full" onPress={() => router.dismissAll()}>
+        <Pressable
+          className="p-5 bg-accent-primary_accent rounded-full"
+          onPress={() => {
+            console.log("Data Fetch it:", runData);
+            router.dismissAll();
+          }}
+        >
           <Text className=" text-primary-50 font-InterSemiBold">Uploade Run</Text>
         </Pressable>
       </View>

@@ -197,7 +197,8 @@ app.post("run-result", async (req, res) => {
     }
     const userId = decoded.userId;
     const { runResult } = req.body;
-    const [fetcjRunRsult] = await db.query("", []);
+    const [fetchRunRsult] = await db.query("", []);
+    // INSERT INTO `run_results`( `user_fk`, `run_distance`, `run_pace`, `run_time`, `run_start_time`, `run_end_time`) VALUES (7,0.024,30.02,45, FROM_UNIXTIME(1774439029), FROM_UNIXTIME(1774439030));
   } catch {
     console.log("Run failed to be saved:", res);
     return res.status(500).json({ error: "Run result failed" });
