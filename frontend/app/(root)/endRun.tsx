@@ -3,9 +3,10 @@ import { router } from "expo-router";
 import { Image } from "expo-image";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRunResult } from "@/hooks/globalsHooks/useRunResult";
-
+import { PostRun } from "@/fetches/runningData/PostRun";
 const EndRun = () => {
   const { runData } = useRunResult();
+
   return (
     <SafeAreaView>
       <View className=" absolute top-12 left-5 border-primary-600 border-2  z-10 p-2 flex-row bg-extra-dark rounded-full ">
@@ -18,7 +19,8 @@ const EndRun = () => {
         <Pressable
           className="p-5 bg-accent-primary_accent rounded-full"
           onPress={() => {
-            console.log("Data Fetch it:", runData);
+            console.log("PostRun is send:", runData);
+            PostRun({ runData });
             router.dismissAll();
           }}
         >

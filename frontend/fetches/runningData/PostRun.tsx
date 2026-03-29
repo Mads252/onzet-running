@@ -1,14 +1,37 @@
-export async function PostRun() {
+import * as SecureStore from "expo-secure-store";
+import { SessionChecker } from "@/fetches/session/SessionChecker";
+import { RefreshJwtToken } from "@/fetches/session/RefreshJwtToken";
+export async function PostRun(runData: any) {
+  const userId = await SessionChecker();
+  console.log("User ID from session check:", userId);
+
+  console.log("##### run result check: what", runData);
+  const token = await SecureStore.getItemAsync("token");
+  const refreshToken = await SecureStore.getItemAsync("refreshToken");
   const res = await fetch("http://localhost:3000/run-result", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify("run data"),
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(runData),
     credentials: "include",
   });
 
   const data = await res.json();
 
   if (res.ok) {
+    const data = await res.json();
+    if (res.status === 401) {
+      await RefreshJwtToken(refreshToken);
+      return;
+    }
+    if (!res.ok) {
+      console.error("WE FAILED");
+      // console.error("Failed to fetch user data, status code:", res.status);
+    }
+
+    return data;
   }
   if (!res.ok) throw new Error(data.error ?? `Run failed with status `);
   return data;

@@ -27,7 +27,8 @@ const AllTackersInOne = ({ routeSegments, isTracking }: DistanceRunProps) => {
     }
     if (isTracking === false) {
       setRunData({ totalRunDistance, elapsedSeconds, paceTime, startedAt, endedAt });
-      setEndedAt(Math.floor(Date.now() / 1000));
+      const now = Math.floor(Date.now() / 1000);
+      setEndedAt(now);
     }
   }, [isTracking]);
   return (

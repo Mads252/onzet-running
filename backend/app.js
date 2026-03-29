@@ -187,18 +187,32 @@ app.post("/refreshToken", async (req, res) => {
 
 // ################### Run result stats ###########################
 
-app.post("run-result", async (req, res) => {
+app.post("/run-result", async (req, res) => {
+  const authHeader = req.headers.authorization;
+  const token = authHeader?.split(" ")[1];
   try {
-    const authHeader = req.headers.authorization;
-    const token = authHeader?.split(" ")[1];
     const decoded = jwtVerifyToken(token);
     if (!decoded) {
       return res.status(401).json({ message: "Unauthorized" });
     }
     const userId = decoded.userId;
-    const { runResult } = req.body;
-    const [fetchRunRsult] = await db.query("", []);
-    // INSERT INTO `run_results`( `user_fk`, `run_distance`, `run_pace`, `run_time`, `run_start_time`, `run_end_time`) VALUES (7,0.024,30.02,45, FROM_UNIXTIME(1774439029), FROM_UNIXTIME(1774439030));
+    console.log("UserId:", userId);
+    const { runData } = req.body;
+    const elapsedSecondsRun = runData?.elapsedSeconds;
+    const paceTimeRun = runData?.paceTime;
+    const totalRunDistance = runData?.totalRunDistance;
+    const totalRunDistanceThreeDecimal = totalRunDistance.toFixed(3);
+    const startedAt = runData?.startedAt;
+    const endedAt = runData?.endedAt;
+
+    const [fetchRunRsult] = await db.query("INSERT INTO `run_results`( `user_fk`, `run_distance`, `run_pace`, `run_time`, `run_start_time`, `run_end_time`) VALUES (?,?,?,?, FROM_UNIXTIME(?), FROM_UNIXTIME(?));", [
+      userId,
+      totalRunDistanceThreeDecimal,
+      paceTimeRun,
+      elapsedSecondsRun,
+      startedAt,
+      endedAt,
+    ]);
   } catch {
     console.log("Run failed to be saved:", res);
     return res.status(500).json({ error: "Run result failed" });
