@@ -1,7 +1,8 @@
 import { router, usePathname } from "expo-router";
 import { Tabs, TabList, TabTrigger, TabSlot } from "expo-router/ui";
+
 import { Pressable } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+
 import TabsContainer from "@/components/tabs/TabsContainer";
 export default function TabsLayout() {
   const pathname = usePathname();
@@ -9,7 +10,7 @@ export default function TabsLayout() {
   const homeFocused = pathname === "/";
   const runFocused = pathname === "/run";
   return (
-    <Tabs>
+    <Tabs className=" bg-primary-950 h-full">
       <TabSlot />
 
       <TabList

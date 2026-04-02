@@ -27,12 +27,12 @@ const ProfileHeader = () => {
     })();
   }, []);
   return (
-    <View className="justify-between items-center flex-row px-8 py-4">
+    <View className="justify-between items-center flex-row px-8 py-4 ">
       <View>
-        <Text className="font-BebasNeue text-4xl text-primary-900">Hi, {userData?.user[0].user_firstName || "Guest"}</Text>
-        <Text className="font-Inter text-base text-primary-900">Start runing now</Text>
+        <Text className="font-Inter text-lg text-primary-400">Hi, {userData?.user[0].user_firstName || "Guest"}</Text>
+        <Text className="font-InterSemiBold text-lg text-primary-50">Start runing now!</Text>
       </View>
-      <View className="w-14 h-14 mt-4 rounded-full overflow-hidden">
+      <View className="w-12 h-12  rounded-full overflow-hidden">
         <Image style={styles.image} source={require("../../../assets/images/personPlaceholder.jpg")} placeholder={blurhash} contentFit="cover" />
       </View>
     </View>

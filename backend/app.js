@@ -213,8 +213,32 @@ app.post("/run-result", async (req, res) => {
       startedAt,
       endedAt,
     ]);
-  } catch {
-    console.log("Run failed to be saved:", res);
+  } catch (error) {
+    console.error("Run failed to be saved:", error);
     return res.status(500).json({ error: "Run result failed" });
+  }
+});
+
+// ################### Friends stats km ###########################
+app.get("/friends-stats", async (req, res) => {
+  // const authHeader = req.headers.authorization;
+  // const token = authHeader?.split("")[1];
+  try {
+    // const decoded = jwtVerifyToken(token);
+    // if (!decoded) {
+    //   return res.status(401).json({ message: "Unauthorized" });
+    // }
+    // const userId = decoded.userId;
+
+    const userId = 7;
+    const [getFriendsStats] = await db.query(
+      "SELECT u.user_username, SUM(rr.run_distance) AS total_distance FROM friendships f JOIN users u ON u.user_pk = CASE WHEN f.friendship_requester_user_fk = ? THEN f.friendship_receiver_user_fk ELSE f.friendship_requester_user_fk END LEFT JOIN run_results rr ON rr.user_fk = u.user_pk WHERE f.friendship_requester_user_fk = ? OR f.friendship_receiver_user_fk = ? GROUP BY u.user_pk, u.user_username;",
+      [userId, userId, userId],
+    );
+    console.log("All Friends and Stats:", getFriendsStats);
+    return res.json({ getFriendsStats });
+  } catch (error) {
+    console.error("Error fetching friends stats:", error);
+    return res.status(500).json({ error: "Internal server error" });
   }
 });
