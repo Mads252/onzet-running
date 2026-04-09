@@ -1,5 +1,5 @@
 import { View, Text } from "react-native";
-import IndividualFriendStats from "./IndividualFriendStatsCard";
+import IndividualFriendStats from "@/components/screens/homePage/friendsStatsFolder/IndividualFriendStatsCard";
 import { useEffect, useState } from "react";
 import { GetFriedsRunStats } from "@/fetches/friedsRunStats";
 import StatsContainer from "@/components/containers/StatsContainer";
