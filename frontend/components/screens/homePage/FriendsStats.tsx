@@ -1,9 +1,8 @@
-import { View, Text, Pressable } from "react-native";
+import { View, Text } from "react-native";
 import IndividualFriendStats from "./IndividualFriendStatsCard";
-import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { GetFriedsRunStats } from "@/fetches/friedsRunStats";
-import { Image } from "expo-image";
+import StatsContainer from "@/components/containers/StatsContainer";
 // GetFriedsRunStats
 const FriendsStats = () => {
   const [friendsData, setFriendsData] = useState<any>(null);
@@ -32,19 +31,9 @@ const FriendsStats = () => {
       : [];
 
   return (
-    <View className="justify-between flex-col px-8 py-4">
-      <View className=" flex flex-row justify-between items-center mb-2">
-        <View className=" flex flex-row gap-4 ">
-          <Image style={{ width: 25, height: 25 }} source={require("@/assets/icons/challenges_hover.svg")} />
-          <Text className="mb-4 text-lg font-InterSemiBold text-primary-50">Weekly Run Rank</Text>
-        </View>
-        <Pressable onPress={() => router.push("/runRankFullScreen")}>
-          <Image style={{ width: 25, height: 25 }} source={require("@/assets/icons/thiccArrow.svg")} />
-        </Pressable>
-      </View>
-
+    <StatsContainer routerLink={"/runRankFullScreen"} containerTitle={"Weekly Run Rank"} iconName={"crownColor"}>
       <View className="flex gap-4">{sortedFriends.length > 0 ? sortedFriends?.map((friend: any, i: number) => <IndividualFriendStats key={i} index={i} friend={friend} />) : <Text>No friends data available</Text>}</View>
-    </View>
+    </StatsContainer>
   );
 };
 
