@@ -22,9 +22,11 @@ const Run = () => {
       </View>
 
       <View className="absolute bottom-40 self-center z-10 flex-row gap-2 w-fit mx-4">
+        {/* This is the tracking numbers for the run */}
         <AllTackersInOne routeSegments={routeSegments} isTracking={isTracking} />
       </View>
       <View className="h-full">
+        {/* This is the map */}
         <LiveTrackingScreen region={region} routeCoords={sessionPath} />
       </View>
     </View>

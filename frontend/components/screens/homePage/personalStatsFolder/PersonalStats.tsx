@@ -9,9 +9,31 @@ const PersonalStats = () => {
 
   const formattedDistance = personalData?.total_distance != null ? `${Number(personalData.total_distance).toFixed(2)} km` : "0.00 km";
 
-  const formattedTime = personalData?.total_time != null ? `${Number(personalData.total_time).toFixed(0)} min` : "0 min";
+  // const formattedTime = personalData?.total_time != null ? `${Number(personalData.total_time).toFixed(0)} min` : "0 min";
+  const formatTime = (totalSeconds: number) => {
+    if (!totalSeconds || totalSeconds <= 0) return "0:00";
 
-  const formattedPace = personalData?.average_pace != null ? `${Number(personalData.average_pace).toFixed(2)} km/t` : "0.00 km/t";
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = Math.floor(totalSeconds % 60);
+
+    if (hours > 0) {
+      return `${hours}:${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+    }
+
+    return `${minutes}:${seconds.toString().padStart(2, "0")}`;
+  };
+  const formattedTime = personalData?.total_time != null ? formatTime(personalData.total_time) : "0:00";
+  // const formattedPace = personalData?.average_pace != null ? `${Number(personalData.average_pace).toFixed(2)} km/t` : "0.00 km/t";
+  const formatPace = (paceSeconds: number) => {
+    if (!paceSeconds || paceSeconds <= 0) return "0:00 min/km";
+
+    const min = Math.floor(paceSeconds / 60);
+    const sec = Math.round(paceSeconds % 60);
+
+    return `${min}:${sec.toString().padStart(2, "0")} min/km`;
+  };
+  const formattedPace = personalData?.average_pace != null ? formatPace(personalData.average_pace) : "0:00 min/km";
 
   useEffect(() => {
     // immediately-invoked async helper
@@ -32,8 +54,8 @@ const PersonalStats = () => {
     <StatsContainer routerLink={"/runRankFullScreen"} containerTitle={"Performance"} iconName={"medalColor"}>
       <View className=" flex-row flex-wrap gap-8 justify-between">
         <IndividualPersonalStats title="Distance" value={formattedDistance} percentageChange="2,4%" />
-        <IndividualPersonalStats title="Time Spent" value={formattedTime} percentageChange="8,7%" />
-        <IndividualPersonalStats title="Average Pace" value={formattedPace} percentageChange="8,7%" />
+        <IndividualPersonalStats title="Time" value={formattedTime} percentageChange="8,7%" />
+        <IndividualPersonalStats title="Pace" value={formattedPace} percentageChange="8,7%" />
       </View>
     </StatsContainer>
   );
