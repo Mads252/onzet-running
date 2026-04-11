@@ -4,8 +4,9 @@ type SignupBody = {
   email: string;
   password: string;
 };
+const API_URL = process.env.EXPO_PUBLIC_API_URL;
 export async function signup(body: SignupBody) {
-  const res = await fetch("http://localhost:3000/signup", {
+  const res = await fetch(`${API_URL}/signup`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),

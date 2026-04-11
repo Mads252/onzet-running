@@ -1,6 +1,6 @@
 import * as SecureStore from "expo-secure-store";
 import { RefreshJwtToken } from "./RefreshJwtToken";
-
+const API_URL = process.env.EXPO_PUBLIC_API_URL;
 export async function SessionChecker() {
   const token = await SecureStore.getItemAsync("token");
   const refreshToken = await SecureStore.getItemAsync("refreshToken");
@@ -9,7 +9,7 @@ export async function SessionChecker() {
     return;
   }
 
-  const response = await fetch("http://localhost:3000/sessionCheck", {
+  const response = await fetch(`${API_URL}/sessionCheck`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,

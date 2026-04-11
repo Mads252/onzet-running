@@ -1,12 +1,12 @@
 import * as SecureStore from "expo-secure-store";
-
+const API_URL = process.env.EXPO_PUBLIC_API_URL;
 export async function RefreshJwtToken(refreshToken: string | null) {
   if (!refreshToken) {
     return null;
   }
   console.log("Unauthorized, trying to refresh token...");
   // Attempt to refresh the token using the refresh token
-  const refreshResponse = await fetch("http://localhost:3000/refreshToken", {
+  const refreshResponse = await fetch(`${API_URL}/refreshToken`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

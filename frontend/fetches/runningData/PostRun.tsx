@@ -1,6 +1,7 @@
 import * as SecureStore from "expo-secure-store";
 import { SessionChecker } from "@/fetches/session/SessionChecker";
 import { RefreshJwtToken } from "@/fetches/session/RefreshJwtToken";
+const API_URL = process.env.EXPO_PUBLIC_API_URL;
 export async function PostRun(runData: any) {
   const userId = await SessionChecker();
   console.log("User ID from session check:", userId);
@@ -8,7 +9,7 @@ export async function PostRun(runData: any) {
   console.log("##### run result check: what", runData);
   const token = await SecureStore.getItemAsync("token");
   const refreshToken = await SecureStore.getItemAsync("refreshToken");
-  const res = await fetch("http://localhost:3000/run-result", {
+  const res = await fetch(`${API_URL}/run-result`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`,

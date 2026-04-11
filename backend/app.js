@@ -244,17 +244,17 @@ app.get("/friends-stats", async (req, res) => {
 
 // ################### Personal stats km ###########################
 app.get("/personal-stats", async (req, res) => {
-  // const authHeader = req.headers.authorization;
-  // const token = authHeader?.split(" ")[1];
-  // console.log("Received token for personal stats:", token);
-  // console.log("authHeader:", authHeader);
+  const authHeader = req.headers.authorization;
+  const token = authHeader?.split(" ")[1];
+  console.log("Received token for personal stats:", token);
+  console.log("authHeader:", authHeader);
   try {
-    // const decoded = jwtVerifyToken(token);
-    // if (!decoded) {
-    //   return res.status(401).json({ message: "Unauthorized" });
-    // }
-    // const userId = decoded.userId;
-    const userId = 7;
+    const decoded = jwtVerifyToken(token);
+    if (!decoded) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+    const userId = decoded.userId;
+    // const userId = 7;
     const [getPersonalStats] = await db.query("SELECT SUM(run_distance) AS total_distance, AVG(run_pace) AS average_pace, SUM(run_time) AS total_time FROM run_results WHERE user_fk = ?", [userId]);
     console.log("Personal stats:", getPersonalStats);
     return res.json({ getPersonalStats });
