@@ -1,4 +1,5 @@
 import * as SecureStore from "expo-secure-store";
+import { router } from "expo-router";
 const API_URL = process.env.EXPO_PUBLIC_API_URL;
 export async function RefreshJwtToken(refreshToken: string | null) {
   if (!refreshToken) {
@@ -26,6 +27,7 @@ export async function RefreshJwtToken(refreshToken: string | null) {
     return newToken;
   } else {
     console.error("Failed to refresh token");
+    router.push("/login");
     return;
   }
 }
