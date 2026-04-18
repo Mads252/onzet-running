@@ -21,7 +21,7 @@ const ButtonGradient = ({ handleSubmit, buttonText, step, setStep }: ButtonGradi
   };
   return (
     <LinearGradient
-      style={{ borderRadius: 8, overflow: "hidden" }}
+      style={{ borderRadius: 100, overflow: "hidden" }}
       // Button Linear Gradient
       colors={["#852170", "#CF414B"]}
       start={{ x: 1, y: 0 }}
