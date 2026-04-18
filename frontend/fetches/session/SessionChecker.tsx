@@ -1,5 +1,6 @@
 import * as SecureStore from "expo-secure-store";
 import { RefreshJwtToken } from "./RefreshJwtToken";
+import { router } from "expo-router";
 const API_URL = process.env.EXPO_PUBLIC_API_URL;
 export async function SessionChecker() {
   const token = await SecureStore.getItemAsync("token");
@@ -24,6 +25,7 @@ export async function SessionChecker() {
   if (!response.ok) {
     const errorData = await response.json();
     console.error("Error:", errorData);
+    router.push("/login");
   }
 
   return null;
