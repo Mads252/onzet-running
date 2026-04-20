@@ -263,3 +263,54 @@ app.get("/personal-stats", async (req, res) => {
     return res.status(500).json({ error: "Internal server error" });
   }
 });
+
+// ################### Profile Page ###########################
+
+app.get("/profileInfo", async (req, res) => {
+  const authHeader = req.headers.authorization;
+  const token = authHeader?.split(" ")[1];
+
+  try {
+    const decoded = jwtVerifyToken(token);
+    if (!decoded) {
+      return res.status(401).json({ message: "Unauthorized" });
+    }
+    const userId = decoded.userId;
+    console.log("UserId for profile info:", userId);
+    const [profileInfo] = await db.query("SELECT user_username, user_firstname, user_lastname FROM users WHERE user_pk = ?", [userId]);
+    const [friendshipRows] = await db.query(`SELECT COUNT(*) FROM friendships WHERE ( friendship_requester_user_fk = ? OR friendship_receiver_user_fk = ?) AND friendship_status = 'accepted' AND friendship_deleted_at IS NULL`, [userId, userId]);
+    const friendCount = friendshipRows[0]["COUNT(*)"];
+    console.log("Fetched profile info:", profileInfo);
+    console.log("Fetched friendship rows:", friendCount);
+    return res.json({ profileInfo, friendCount });
+  } catch (error) {
+    console.error("Error fetching profile info:", error);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+// Use for friend list. gives id and username and so on
+
+// const [friendshipRows] = await db.query(
+//   `SELECT
+//       f.friendship_pk,
+//       f.friendship_status,
+//       f.friendship_created_at,
+//       u.user_pk,
+//       u.user_username,
+//       u.user_firstname,
+//       u.user_lastname
+//    FROM friendships f
+//    JOIN users u
+//      ON u.user_pk = CASE
+//                       WHEN f.friendship_requester_user_fk = ? THEN f.friendship_receiver_user_fk
+//                       ELSE f.friendship_requester_user_fk
+//                     END
+//    WHERE (
+//           f.friendship_requester_user_fk = ?
+//           OR f.friendship_receiver_user_fk = ?
+//          )
+//      AND f.friendship_status = 'accepted'
+//      AND f.friendship_deleted_at IS NULL`,
+//   [userId, userId, userId]
+// );
