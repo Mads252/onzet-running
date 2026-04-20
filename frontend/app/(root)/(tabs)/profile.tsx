@@ -3,7 +3,7 @@ import { View, Pressable } from "react-native";
 import { router } from "expo-router";
 import { Image } from "expo-image";
 import { SafeAreaView } from "react-native-safe-area-context";
-import ButtonBorderGradient from "@/components/buttons/ButtonBorderGradient";
+import GreyButton from "@/components/buttons/GreyButton";
 const Profile = () => {
   return (
     <SafeAreaView>
@@ -13,8 +13,9 @@ const Profile = () => {
         </Pressable>
       </View>
       <ProfileInformation />
-      <View className="px-8 py-4">
-        <ButtonBorderGradient />
+      <View className="px-8 py-4 flex-row justify-evenly gap-2">
+        <GreyButton buttonText="Add friends" routerLink="/addFriends" />
+        <GreyButton buttonText="Edit profile" routerLink="/editProfile" />
       </View>
     </SafeAreaView>
   );

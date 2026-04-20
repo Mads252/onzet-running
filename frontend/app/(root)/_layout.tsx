@@ -26,7 +26,14 @@ export default function RootLayout() {
         }}
       />
       <Stack.Screen
-        name="addFreinds"
+        name="addFriends"
+        options={{
+          presentation: "fullScreenModal",
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="editProfile"
         options={{
           presentation: "fullScreenModal",
           headerShown: false,
