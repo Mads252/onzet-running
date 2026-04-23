@@ -37,7 +37,7 @@ app.get("/users", async (_req, res) => {
   }
 });
 
-// ################### Login, Signup #####################
+// ################### Login, Signup, Logout #####################
 
 app.post("/login", async (req, res) => {
   try {
@@ -101,6 +101,27 @@ app.post("/signup", async (req, res) => {
   }
 });
 
+app.post("/logout", async (req, res) => {
+  try {
+    // const authHeader = req.headers.authorization;
+    // const token = authHeader?.split(" ")[1];
+    // const decoded = jwtVerifyToken(token);
+    const { refreshToken } = req.body;
+    const [session_selector, session_verifier] = refreshToken.split(".");
+    // if (!decoded) {
+    //   return res.status(401).json({ message: "Unauthorized" });
+    // }
+    // const userId = decoded.userId;
+
+    // await db.query("DELETE FROM `sessions` WHERE user_fk = ?", [userId]);
+    await db.query("UPDATE sessions SET session_revoked_at = NOW() WHERE session_selector = ?", [session_selector]);
+    return res.status(200).json({ success: true, message: "Logged out successfully" });
+  } catch (error) {
+    console.error("Logout error:", error);
+    return res.status(500).json({ error: error?.message ?? "Something went wrong" });
+  }
+});
+
 // ############# Sessions, Tokens ###############
 
 app.get("/getUserInSession", async (req, res) => {
@@ -147,7 +168,8 @@ app.post("/refreshToken", async (req, res) => {
     const { refreshToken } = req.body;
     const [session_selector, session_verifier] = refreshToken.split(".");
 
-    const [fetchedSession] = await db.query("SELECT * FROM `sessions` WHERE session_selector = ?", [session_selector]);
+    // const [fetchedSession] = await db.query("SELECT * FROM `sessions` WHERE session_selector = ?", [session_selector]);
+    const [fetchedSession] = await db.query("SELECT * FROM sessions WHERE session_selector = ? AND session_revoked_at IS NULL AND session_expired_at > NOW() LIMIT 1;", [session_selector]);
     const session_expired = fetchedSession[0].session_expired_at;
     const session_expired_timestamp = new Date(session_expired).getTime();
     const storedHashFromDB = fetchedSession[0].session_verifer_hash;

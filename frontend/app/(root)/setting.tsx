@@ -2,6 +2,7 @@ import { View, Text, Pressable } from "react-native";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Logout from "@/components/screens/settingPage/Logout";
 const Setting = () => {
   return (
     <SafeAreaView className=" bg-primary-950 h-full">
@@ -12,6 +13,9 @@ const Setting = () => {
           </Pressable>
           <Text className=" text-primary-50 text-center">Settings</Text>
         </View>
+      </View>
+      <View>
+        <Logout />
       </View>
     </SafeAreaView>
   );
