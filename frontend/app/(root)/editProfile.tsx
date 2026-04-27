@@ -2,6 +2,7 @@ import { View, Text, Pressable } from "react-native";
 import { Image } from "expo-image";
 import { router } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
+import ProfilePic from "@/components/screens/editProfilePage/ProfilePic";
 
 const editProfile = () => {
   return (
@@ -14,7 +15,7 @@ const editProfile = () => {
           <Text className=" text-primary-50 text-center">edit Profile</Text>
         </View>
       </View>
-      <Text className=" bg-slate-50">New things</Text>
+      <ProfilePic />
     </SafeAreaView>
   );
 };
