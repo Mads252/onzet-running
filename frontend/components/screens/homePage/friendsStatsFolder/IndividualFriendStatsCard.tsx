@@ -16,7 +16,7 @@ const IndividualFriendStats = ({ friend, index }: Probs) => {
       <View className=" flex flex-row justify-between gap-4 items-center">
         <Text className="text-lg font-Inter text-primary-400">{indexNumber + "."}</Text>
         <View className="w-12 h-12 rounded-full overflow-hidden">
-          <Image style={styles.image} contentFit="cover" source={require("@/assets/images/personPlaceholder.jpg")} />
+          <Image style={styles.image} contentFit="cover" source={require("@/assets/images/Placeholder.png")} />
         </View>
         <Text className="text-lg font-Inter text-primary-50">{friend.user_username}</Text>
       </View>

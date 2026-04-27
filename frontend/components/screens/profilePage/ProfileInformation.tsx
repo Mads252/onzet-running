@@ -39,7 +39,7 @@ const ProfileInformation = () => {
   return (
     <View className=" flex flex-row gap-4 px-8 py-4">
       <View className="w-20 h-20  rounded-full overflow-hidden">
-        <Image style={styles.image} source={require("@/assets/images/personPlaceholder.jpg")} />
+        <Image style={styles.image} source={require("@/assets/images/Placeholder.png")} />
       </View>
       <View className=" flex gap-1">
         <Text className=" text-primary-50 font-Inter text-xl">

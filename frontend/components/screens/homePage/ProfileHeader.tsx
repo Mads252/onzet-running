@@ -33,7 +33,7 @@ const ProfileHeader = () => {
         <Text className="font-InterSemiBold text-lg text-primary-50">Start runing now!</Text>
       </View>
       <View className="w-12 h-12  rounded-full overflow-hidden">
-        <Image style={styles.image} source={require("../../../assets/images/personPlaceholder.jpg")} placeholder={blurhash} contentFit="cover" />
+        <Image style={styles.image} source={require("../../../assets/images/Placeholder.png")} placeholder={blurhash} contentFit="cover" />
       </View>
     </View>
   );
