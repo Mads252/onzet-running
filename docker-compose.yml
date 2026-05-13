@@ -32,6 +32,7 @@ services:
       DB_PASSWORD: password
       DB_NAME: onzet
       PORT: 3000
+      JWT_ACCESS_SECRET: super_secret_key
     ports:
       - "3000:3000"
 
@@ -45,4 +46,3 @@ services:
 
 volumes:
   mariadb_data:
-
