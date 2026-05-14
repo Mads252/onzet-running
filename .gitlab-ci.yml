@@ -41,17 +41,19 @@ build-test-push:
 
     # Test 1: nginx → backend → database (SELECT 1 via /health)
     - |
-      wget -q -O /dev/null http://localhost/health || {
+      docker run --rm --network onzet_running_default alpine \
+        wget -q -O /dev/null http://nginx/health || {
         echo "FAIL: /health fejlede (nginx → backend → database)"
         docker compose logs
         exit 1
       }
       echo "PASS: nginx → backend → database OK"
 
-    # Test 2: input-validering på /login (ingen DB-kald)
+    # Test 2: input-validering på /login
     - |
-      wget -q -O /dev/null --post-data='{}' --header='Content-Type: application/json' \
-        http://localhost/login && {
+      docker run --rm --network onzet_running_default alpine \
+        wget -q -O /dev/null --post-data='{}' --header='Content-Type: application/json' \
+        http://nginx/login && {
         echo "FAIL: /login uden felter burde returnere 400"
         docker compose logs
         exit 1
