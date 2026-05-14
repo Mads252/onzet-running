@@ -26,6 +26,15 @@ app.use(
   }),
 );
 
+app.get("/health", async (_req, res) => {
+  try {
+    await db.query("SELECT 1");
+    return res.json({ status: "ok" });
+  } catch {
+    return res.status(500).json({ status: "error" });
+  }
+});
+
 app.get("/users", async (_req, res) => {
   try {
     const [rows] = await db.query("SELECT * FROM users");
@@ -64,7 +73,7 @@ app.post("/login", async (req, res) => {
     const jwt_token = jwtSignToken(userId);
     const refreshToken = `${session_selector}.${session_opaqua_token}`;
 
-    const [sessionInsert] = await db.query("INSERT INTO `sessions` (`session_selector`, `session_verifer_hash`, `session_created_at`, `session_expired_at`, `user_fk`) VALUES (?, ?, ?, ?, ?)", [
+    await db.query("INSERT INTO `sessions` (`session_selector`, `session_verifer_hash`, `session_created_at`, `session_expired_at`, `user_fk`) VALUES (?, ?, ?, ?, ?)", [
       session_selector,
       session_opaqua_token_hashed,
       sessionCreatedAt,
@@ -107,7 +116,7 @@ app.post("/logout", async (req, res) => {
     // const token = authHeader?.split(" ")[1];
     // const decoded = jwtVerifyToken(token);
     const { refreshToken } = req.body;
-    const [session_selector, session_verifier] = refreshToken.split(".");
+    const [session_selector] = refreshToken.split(".");
     // if (!decoded) {
     //   return res.status(401).json({ message: "Unauthorized" });
     // }
@@ -227,7 +236,7 @@ app.post("/run-result", async (req, res) => {
     const startedAt = runData?.startedAt;
     const endedAt = runData?.endedAt;
 
-    const [fetchRunRsult] = await db.query("INSERT INTO `run_results`( `user_fk`, `run_distance`, `run_pace`, `run_time`, `run_start_time`, `run_end_time`) VALUES (?,?,?,?, FROM_UNIXTIME(?), FROM_UNIXTIME(?));", [
+    await db.query("INSERT INTO `run_results`( `user_fk`, `run_distance`, `run_pace`, `run_time`, `run_start_time`, `run_end_time`) VALUES (?,?,?,?, FROM_UNIXTIME(?), FROM_UNIXTIME(?));", [
       userId,
       totalRunDistanceThreeDecimal,
       paceTimeRun,
