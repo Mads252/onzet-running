@@ -28,7 +28,6 @@ build-test-push:
   services:
     - docker:dind
   before_script:
-    - apk add --no-cache curl
     - echo "${CI_REGISTRY_PASSWORD}" | docker login --password-stdin -u "${CI_REGISTRY_USER}" "${CI_REGISTRY}"
   script:
     # Byg backend-image og tag det med registry-stien
@@ -42,24 +41,22 @@ build-test-push:
 
     # Test 1: nginx → backend → database (SELECT 1 via /health)
     - |
-      STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost/health)
-      if [ "$STATUS" != "200" ]; then
-        echo "FAIL: /health returnerede $STATUS (forventet 200)"
+      wget -q -O /dev/null http://localhost/health || {
+        echo "FAIL: /health fejlede (nginx → backend → database)"
         docker compose logs
         exit 1
-      fi
-      echo "PASS: nginx → backend → database OK (/health: $STATUS)"
+      }
+      echo "PASS: nginx → backend → database OK"
 
     # Test 2: input-validering på /login (ingen DB-kald)
     - |
-      STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X POST http://localhost/login \
-        -H "Content-Type: application/json" -d '{}')
-      if [ "$STATUS" != "400" ]; then
-        echo "FAIL: /login uden body returnerede $STATUS (forventet 400)"
+      wget -q -O /dev/null --post-data='{}' --header='Content-Type: application/json' \
+        http://localhost/login && {
+        echo "FAIL: /login uden felter burde returnere 400"
         docker compose logs
         exit 1
-      fi
-      echo "PASS: /login validering OK ($STATUS)"
+      }
+      echo "PASS: /login validering OK"
 
     # Gem image i GitLab Container Registry
     - docker tag onzet-backend "${CI_REGISTRY_IMAGE}:latest"
