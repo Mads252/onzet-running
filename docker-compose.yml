@@ -32,6 +32,9 @@ services:
       DB_PASSWORD: password
       DB_NAME: onzet
       PORT: 3000
+      JWT_ACCESS_SECRET: your_jwt_secret
+      FRONTEND_URL: http://139.162.162.122
+      BACKEND_URL: http://139.162.162.122
     ports:
       - "3000:3000"
 
