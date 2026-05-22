@@ -1,0 +1,62 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ["./app/**/*.{js,jsx,ts,tsx}", "./components/**/*.{js,jsx,ts,tsx}"],
+  presets: [require("nativewind/preset")],
+  theme: {
+    extend: {
+      fontFamily: {
+        // BebasNeue: ["BebasNeue", "sans-serif"],
+        // Inter: ["Inter", "sans-serif"],
+        BebasNeue: ["BebasNeue-Regular"],
+        Inter: ["Inter-Regular"],
+        InterItalic: ["Inter-Italic"],
+        InterSemiBold: ["Inter-SemiBold"],
+      },
+      colors: {
+        primary: {
+          50: "#f6f6f6",
+          100: "#e7e7e7",
+          200: "#d1d1d1",
+          300: "#b0b0b0",
+          400: "#888888",
+          500: "#6d6d6d",
+          600: "#5d5d5d",
+          700: "#4f4f4f",
+          800: "#454545",
+          900: "#3d3d3d",
+          950: "#111111",
+          1000: "#1A1A1A",
+        },
+        extra: {
+          dark: "#191919",
+        },
+
+        accent: {
+          primary_accent: "#852170",
+          primary_accent_50: "#fef5fc",
+          primary_accent_100: "#fdeafc",
+          primary_accent_200: "#fbd3f8",
+          primary_accent_300: "#f6b1ec",
+          primary_accent_400: "#f082e0",
+          primary_accent_500: "#e352cc",
+          primary_accent_600: "#a5268d",
+          primary_accent_700: "#852170",
+          primary_accent_900: "#6f205d",
+          primary_accent_950: "#49093b",
+          secondary_accent: "#CF414B",
+          secondary_accent_50: "#fdf4f3",
+          secondary_accent_100: "#fce8e7",
+          secondary_accent_200: "#f8d5d3",
+          secondary_accent_300: "#f3afae",
+          secondary_accent_400: "#eb8281",
+          secondary_accent_500: "#df5456",
+          secondary_accent_700: "#aa2632",
+          secondary_accent_800: "#8f2230",
+          secondary_accent_900: "#7b202e",
+          secondary_accent_950: "#440d15",
+        },
+      },
+    },
+  },
+  plugins: [],
+};
