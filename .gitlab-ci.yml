@@ -28,6 +28,7 @@ build-test-push:
   services:
     - docker:dind
   before_script:
+    - apk add --no-cache curl
     - echo "${CI_REGISTRY_PASSWORD}" | docker login --password-stdin -u "${CI_REGISTRY_USER}" "${CI_REGISTRY}"
   script:
     # Byg backend-image og tag det med registry-stien
