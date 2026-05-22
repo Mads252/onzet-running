@@ -1,3 +1,4 @@
+---
 services:
   mariadb:
     image: mariadb:10.6
@@ -20,6 +21,32 @@ services:
       MYSQL_ROOT_PASSWORD: password
     ports:
       - "8080:80"
+
+  backend:
+    build: ./backend
+    image: onzet-backend
+    container_name: onzet_backend
+    depends_on:
+      - mariadb
+    environment:
+      DB_HOST: mariadb
+      DB_USER: root
+      DB_PASSWORD: password
+      DB_NAME: onzet
+      PORT: 3000
+      JWT_ACCESS_SECRET: your_jwt_secret
+      FRONTEND_URL: http://139.162.162.122
+      BACKEND_URL: http://139.162.162.122
+    ports:
+      - "3000:3000"
+
+  nginx:
+    build: ./nginx
+    container_name: onzet_nginx
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
 
 volumes:
   mariadb_data:
