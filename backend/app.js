@@ -26,6 +26,16 @@ app.use(
   }),
 );
 
+app.get("/health", async (_req, res) => {
+  try {
+    await db.query("SELECT 1");
+    return res.status(200).json({ ok: true });
+  } catch (error) {
+    console.error("Health check failed:", error);
+    return res.status(500).json({ ok: false });
+  }
+});
+
 app.get("/users", async (_req, res) => {
   try {
     const [rows] = await db.query("SELECT * FROM users");

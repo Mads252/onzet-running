@@ -34,7 +34,7 @@ build-test-push:
     - docker build --pull -t onzet-backend ./backend
 
     # Start alle services (nginx, backend, mariadb, phpmyadmin)
-    - docker compose up -d
+    - docker compose -p onzet_running up -d
 
     # Vent på at MariaDB er klar
     - sleep 20
