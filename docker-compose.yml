@@ -1,3 +1,4 @@
+---
 services:
   mariadb:
     image: mariadb:10.6
@@ -23,6 +24,7 @@ services:
 
   backend:
     build: ./backend
+    image: onzet-backend
     container_name: onzet_backend
     depends_on:
       - mariadb
