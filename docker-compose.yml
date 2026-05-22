@@ -32,6 +32,7 @@ services:
       DB_PASSWORD: password
       DB_NAME: onzet
       PORT: 3000
+      JWT_ACCESS_SECRET: your_jwt_secret
     ports:
       - "3000:3000"
 
