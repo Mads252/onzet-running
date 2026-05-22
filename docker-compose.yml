@@ -3,6 +3,7 @@ services:
   mariadb:
     image: mariadb:10.6
     container_name: onzet_mariadb
+    restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: password
       MYSQL_DATABASE: onzet
@@ -14,6 +15,7 @@ services:
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
     container_name: onzet_phpmyadmin
+    restart: unless-stopped
     depends_on:
       - mariadb
     environment:
@@ -26,6 +28,7 @@ services:
     build: ./backend
     image: onzet-backend
     container_name: onzet_backend
+    restart: unless-stopped
     depends_on:
       - mariadb
     environment:
@@ -34,7 +37,7 @@ services:
       DB_PASSWORD: password
       DB_NAME: onzet
       PORT: 3000
-      JWT_ACCESS_SECRET: your_jwt_secret
+      JWT_ACCESS_SECRET: super_secret_key
       FRONTEND_URL: http://139.162.162.122
       BACKEND_URL: http://139.162.162.122
     ports:
@@ -43,6 +46,7 @@ services:
   nginx:
     build: ./nginx
     container_name: onzet_nginx
+    restart: unless-stopped
     depends_on:
       - backend
     ports:
