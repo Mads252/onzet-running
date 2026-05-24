@@ -78,10 +78,12 @@ deploy:
     - eval $(ssh-agent -s)
     - tr -d '\r' < "$SSH_PRIVATE_KEY" | ssh-add -
     - mkdir -p ~/.ssh && chmod 700 ~/.ssh
-    - ssh-keyscan 139.162.146.77 >> ~/.ssh/known_hosts
+    - |
+      . ./deploy.env
+      ssh-keyscan "$DEPLOY_HOST" >> ~/.ssh/known_hosts
   script:
     - |
-      ssh philip@139.162.146.77 "
+      ssh "$DEPLOY_USER@$DEPLOY_HOST" "
         docker login -u '${CI_REGISTRY_USER}' -p '${CI_REGISTRY_PASSWORD}' '${CI_REGISTRY}' &&
         docker pull '${CI_REGISTRY_IMAGE}:latest' &&
         docker tag '${CI_REGISTRY_IMAGE}:latest' onzet-backend &&
