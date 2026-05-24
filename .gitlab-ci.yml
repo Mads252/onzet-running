@@ -42,7 +42,7 @@ build-test-push:
 
     # Test 1: nginx → backend → database (SELECT 1 via /health)
     - |
-      docker run --rm --network onzet_running_default alpine \
+      docker run --rm --network onzet_run_cicd_default alpine \
         wget -q -O /dev/null http://nginx/health || {
         echo "FAIL: /health fejlede (nginx → backend → database)"
         docker compose logs
@@ -52,7 +52,7 @@ build-test-push:
 
     # Test 2: input-validering på /login
     - |
-      docker run --rm --network onzet_running_default alpine \
+      docker run --rm --network onzet_run_cicd_default alpine \
         wget -q -O /dev/null --post-data='{}' --header='Content-Type: application/json' \
         http://nginx/login && {
         echo "FAIL: /login uden felter burde returnere 400"
