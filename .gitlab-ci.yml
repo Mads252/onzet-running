@@ -85,6 +85,6 @@ deploy:
         docker login -u '${CI_REGISTRY_USER}' -p '${CI_REGISTRY_PASSWORD}' '${CI_REGISTRY}' &&
         docker pull '${CI_REGISTRY_IMAGE}:latest' &&
         docker tag '${CI_REGISTRY_IMAGE}:latest' onzet-backend &&
-        cd ~/onzet_run_cicd &&
+        cd '$DEPLOY_PATH' &&
         docker compose up -d --no-build
       "
