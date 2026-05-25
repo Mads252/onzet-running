@@ -8,8 +8,12 @@ export default function LoginForm() {
     <ScrollLayout>
       <View className="p-4  flex-1 ">
         <View className="py-8">
-          <Text className="font-BebasNeue text-4xl text-primary-50">Login in</Text>
-          <Text className="font-Inter text-base text-primary-50">Welcome back! Please enter your details.</Text>
+          <Text className="font-BebasNeue text-4xl text-primary-50">
+            Login in
+          </Text>
+          <Text className="font-Inter text-base text-primary-50">
+            Welcome back! Please enter your details.
+          </Text>
         </View>
         <Form />
         <Text className="font-Inter text-base text-primary-50 text-center">

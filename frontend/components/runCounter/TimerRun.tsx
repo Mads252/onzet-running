@@ -6,7 +6,11 @@ type CounterMeasurements = {
   setElapsedSeconds: React.Dispatch<React.SetStateAction<number>>;
   elapsedSeconds: number;
 };
-const TimerRun = ({ isTracking, setElapsedSeconds, elapsedSeconds }: CounterMeasurements) => {
+const TimerRun = ({
+  isTracking,
+  setElapsedSeconds,
+  elapsedSeconds,
+}: CounterMeasurements) => {
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   useEffect(() => {
     if (isTracking) {
@@ -24,7 +28,12 @@ const TimerRun = ({ isTracking, setElapsedSeconds, elapsedSeconds }: CounterMeas
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
   }, [isTracking]);
-  return <RunCounterContainer trackingNumber={formatElapsedTime(elapsedSeconds)} title={"Time"} />;
+  return (
+    <RunCounterContainer
+      trackingNumber={formatElapsedTime(elapsedSeconds)}
+      title={"Time"}
+    />
+  );
 };
 
 export default TimerRun;

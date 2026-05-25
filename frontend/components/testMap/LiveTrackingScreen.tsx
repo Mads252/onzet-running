@@ -18,14 +18,26 @@ type LiveTrackingScreenProps = {
   }[];
 };
 
-export default function LiveTrackingScreen({ region, routeCoords }: LiveTrackingScreenProps) {
+export default function LiveTrackingScreen({
+  region,
+  routeCoords,
+}: LiveTrackingScreenProps) {
   if (!region) return null;
 
   return (
     <View style={styles.container}>
-      <MapView style={styles.map} initialRegion={region} customMapStyle={MapStyleDark} provider={PROVIDER_GOOGLE}>
+      <MapView
+        style={styles.map}
+        initialRegion={region}
+        customMapStyle={MapStyleDark}
+        provider={PROVIDER_GOOGLE}
+      >
         <>
-          <Polyline coordinates={routeCoords} strokeWidth={6} strokeColors={["#852170", "#CF414B"]} />
+          <Polyline
+            coordinates={routeCoords}
+            strokeWidth={6}
+            strokeColors={["#852170", "#CF414B"]}
+          />
           <Marker coordinate={region} title="You">
             <CustomMarker />
           </Marker>

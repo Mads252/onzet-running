@@ -11,7 +11,9 @@ const TestMap = () => {
     latitudeDelta: 0.1,
     longitudeDelta: 0.1,
   });
-  const [routeCoordinates, setRouteCoordinates] = useState<{ latitude: number; longitude: number }[]>([]);
+  const [routeCoordinates, setRouteCoordinates] = useState<
+    { latitude: number; longitude: number }[]
+  >([]);
   const myLocation = {
     latitude: 52.5200066,
     longitude: 13.404954,
@@ -28,7 +30,10 @@ const TestMap = () => {
     <View style={styles.container}>
       <Text className=" z-10">Current latitude: {region.latitude}</Text>
       <Text className=" z-10">Current longitude: {region.longitude}</Text>
-      <Pressable onPress={goToTokyo} className="z-10 p-2 bg-blue-500 rounded-lg">
+      <Pressable
+        onPress={goToTokyo}
+        className="z-10 p-2 bg-blue-500 rounded-lg"
+      >
         <Text>Go to Tokyo</Text>
       </Pressable>
       <View className="w-5 h-5 bg-red-500"></View>
@@ -37,14 +42,30 @@ const TestMap = () => {
         initialRegion={region}
         provider={PROVIDER_GOOGLE}
         ref={mapRef}
-        onRegionChangeComplete={(region) => setRouteCoordinates((prev) => [...prev, { latitude: region.latitude, longitude: region.longitude }])}
+        onRegionChangeComplete={(region) =>
+          setRouteCoordinates((prev) => [
+            ...prev,
+            { latitude: region.latitude, longitude: region.longitude },
+          ])
+        }
         customMapStyle={MapStyleDark}
       >
         {/* <Marker pinColor="orange" coordinate={region} /> */}
-        <Marker pinColor="orange" coordinate={routeCoordinates[routeCoordinates.length - 1] || region}>
+        <Marker
+          pinColor="orange"
+          coordinate={routeCoordinates[routeCoordinates.length - 1] || region}
+        >
           <CustomMarker />
         </Marker>
-        <Polyline coordinates={[{ latitude: 52.5200066, longitude: 13.404954 }, ...routeCoordinates]} strokeColor={"#852170"} strokeWidth={4} lineDashPattern={[1]} />
+        <Polyline
+          coordinates={[
+            { latitude: 52.5200066, longitude: 13.404954 },
+            ...routeCoordinates,
+          ]}
+          strokeColor={"#852170"}
+          strokeWidth={4}
+          lineDashPattern={[1]}
+        />
 
         {/* <Marker pinColor="orange" image={require("@/assets/images/icon.jpg")} coordinate={region} /> */}
       </MapView>
