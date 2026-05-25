@@ -1,4 +1,7 @@
-import { setSessionKeyAndValue, getSessionValue } from "@/utils/secureStorageExpo";
+import {
+  setSessionKeyAndValue,
+  getSessionValue,
+} from "@/utils/secureStorageExpo";
 type LoginCheck = {
   email: string;
   password: string;

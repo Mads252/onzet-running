@@ -8,7 +8,12 @@ type ButtonGradientProps = {
   step?: number | undefined;
   setStep?: (step: number) => void | undefined;
 };
-const ButtonGradient = ({ handleSubmit, buttonText, step, setStep }: ButtonGradientProps) => {
+const ButtonGradient = ({
+  handleSubmit,
+  buttonText,
+  step,
+  setStep,
+}: ButtonGradientProps) => {
   const router = useRouter();
   const buttonPress = () => {
     handleSubmit();
@@ -33,7 +38,9 @@ const ButtonGradient = ({ handleSubmit, buttonText, step, setStep }: ButtonGradi
           buttonPress();
         }}
       >
-        <Text className="text-primary-50 text-center font-InterSemiBold">{buttonText}</Text>
+        <Text className="text-primary-50 text-center font-InterSemiBold">
+          {buttonText}
+        </Text>
       </Pressable>
     </LinearGradient>
   );

@@ -12,7 +12,7 @@ const CustomMarker = () => {
         duration: 1600,
         easing: Easing.out(Easing.ease),
         useNativeDriver: true,
-      }),
+      })
     );
 
     loop.start();
@@ -44,7 +44,14 @@ const CustomMarker = () => {
 
       <Svg width={24} height={24} viewBox="0 0 15 15">
         <Defs>
-          <LinearGradient id="gradient" x1="7.5" y1="1.7" x2="7.5" y2="13.3" gradientUnits="userSpaceOnUse">
+          <LinearGradient
+            id="gradient"
+            x1="7.5"
+            y1="1.7"
+            x2="7.5"
+            y2="13.3"
+            gradientUnits="userSpaceOnUse"
+          >
             <Stop offset="0%" stopColor="#CF414B" />
             <Stop offset="100%" stopColor="#852170" />
           </LinearGradient>

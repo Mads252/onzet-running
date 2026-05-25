@@ -21,7 +21,9 @@ export const pickAndUploadAvatar = async (userId: string) => {
 
   const image = pickerResult.assets[0];
 
-  const imageRef = await ImageManipulator.manipulate(image.uri).resize({ width: 512, height: 512 }).renderAsync();
+  const imageRef = await ImageManipulator.manipulate(image.uri)
+    .resize({ width: 512, height: 512 })
+    .renderAsync();
 
   const processedImage = await imageRef.saveAsync({
     compress: 0.7,
@@ -35,14 +37,18 @@ export const pickAndUploadAvatar = async (userId: string) => {
 
   const filePath = `public/${userId}/profile.jpg`;
 
-  const { error } = await supabase.storage.from("profile_images").upload(filePath, decode(processedImage.base64), {
-    contentType: "image/jpeg",
-    upsert: true,
-  });
+  const { error } = await supabase.storage
+    .from("profile_images")
+    .upload(filePath, decode(processedImage.base64), {
+      contentType: "image/jpeg",
+      upsert: true,
+    });
 
   if (error) throw error;
 
-  const { data } = supabase.storage.from("profile_images").getPublicUrl(filePath);
+  const { data } = supabase.storage
+    .from("profile_images")
+    .getPublicUrl(filePath);
 
   return {
     path: filePath,

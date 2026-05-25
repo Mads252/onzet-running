@@ -26,15 +26,27 @@ export default function TabsLayout() {
         }}
       >
         <TabTrigger name="home" href="/">
-          <TabsContainer pathname={homeFocused} iconName="home-outline" tabText="Home" />
+          <TabsContainer
+            pathname={homeFocused}
+            iconName="home-outline"
+            tabText="Home"
+          />
         </TabTrigger>
 
         <Pressable onPress={() => router.push("/run")}>
-          <TabsContainer pathname={runFocused} iconName="walk-outline" tabText="Run" />
+          <TabsContainer
+            pathname={runFocused}
+            iconName="walk-outline"
+            tabText="Run"
+          />
         </Pressable>
 
         <TabTrigger name="profile" href="/profile">
-          <TabsContainer pathname={profileFocused} iconName="person-outline" tabText="Profile" />
+          <TabsContainer
+            pathname={profileFocused}
+            iconName="person-outline"
+            tabText="Profile"
+          />
         </TabTrigger>
       </TabList>
     </Tabs>

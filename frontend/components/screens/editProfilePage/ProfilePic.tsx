@@ -50,7 +50,19 @@ const ProfilePic = () => {
     <View className=" flex flex-col items-center gap-4 mt-10">
       <Pressable onPress={handleUploadAvatar}>
         <View className="w-32 h-32  rounded-full overflow-hidden">
-          {image ? <Image transition={1000} style={styles.image} source={{ uri: image }} /> : <Image transition={1000} style={styles.image} source={require("@/assets/images/Placeholder.png")} />}
+          {image ? (
+            <Image
+              transition={1000}
+              style={styles.image}
+              source={{ uri: image }}
+            />
+          ) : (
+            <Image
+              transition={1000}
+              style={styles.image}
+              source={require("@/assets/images/Placeholder.png")}
+            />
+          )}
         </View>
       </Pressable>
       <Text className="text-white text-center">Change Profile Picture</Text>
