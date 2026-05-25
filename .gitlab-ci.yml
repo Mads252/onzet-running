@@ -4,7 +4,7 @@ stages:
   - dynamic
   - deploy
 
-# ── Tjek YAML-syntaks ─────────────────────────────────────────────────────────
+# YAML CHECK
 lint-yaml:
   stage: static
   image: alpine:latest
@@ -13,7 +13,7 @@ lint-yaml:
   script:
     - yamllint docker-compose.yml
 
-# ── ESLint + npm audit + tests med coverage på backend ───────────────────────
+# BACKEND CHECK
 lint-node:
   stage: static
   image: node:20-alpine
@@ -26,7 +26,7 @@ lint-node:
     - npm run coverage
   coverage: '/All files\s*\|\s*([\d.]+)/'
 
-# Frontend lint + format check
+# FRONTEND CHECK
 lint-frontend:
   stage: static
   image: node:20-alpine
@@ -36,7 +36,7 @@ lint-frontend:
     - npm run lint
     - npm run format:check
 
-# ── Dependency Scanning Backend ──────────────────────────────────────────────────
+# DEPENDENCY SCAN BACKEND
 dependency-scan-backend:
   stage: security
   image: node:20-alpine
@@ -52,7 +52,7 @@ dependency-scan-backend:
     expire_in: 30 days
   allow_failure: true
 
-# ── Dependency Scanning Frontend ────────────────────────────────────────────────
+# DEPENDENCY SCAN FRONTEND
 dependency-scan-frontend:
   stage: security
   image: node:20-alpine
@@ -68,50 +68,40 @@ dependency-scan-frontend:
     expire_in: 30 days
   allow_failure: true
 
-# ── Byg, integrationstests og push til registry ───────────────────────────────
+# DYNAMIC TESTS: BUILD, TEST AND PUSH
 build-test-push:
   stage: dynamic
-  image: registry.gitlab.com/henrikstroem/composer:latest
+  image: registry.gitlab.com/dev-env-exam/onzet_run_cicd:latest
   services:
     - docker:dind
+  variables:
+    DOCKER_NETWORK: "onzet_run_cicd_default"
   before_script:
     - echo "${CI_REGISTRY_PASSWORD}" | docker login --password-stdin -u "${CI_REGISTRY_USER}" "${CI_REGISTRY}"
   script:
-    # Byg backend-image og tag det med registry-stien
+    # Build backend image
     - docker build --pull -t onzet-backend ./backend
 
-    # Start alle services (nginx, backend, mariadb, phpmyadmin)
+    # Start services
     - docker compose up -d
-
-    # Vent på at MariaDB er klar
     - sleep 20
 
     # Test 1: nginx → backend → database (SELECT 1 via /health)
-    - |
-      docker run --rm --network onzet_run_cicd_default alpine \
-        wget -q -O /dev/null http://nginx/health || {
-        echo "FAIL: /health fejlede (nginx → backend → database)"
-        docker compose logs
-        exit 1
-      }
-      echo "PASS: nginx → backend → database OK"
+    - docker run --rm --network $DOCKER_NETWORK alpine wget -q -O /dev/null http://nginx/health
+      || { echo "FAIL: /health failed"; docker compose logs; exit 1; }
+    - echo "PASS: nginx → backend → database OK"
 
-    # Test 2: input-validering på /login
-    - |
-      docker run --rm --network onzet_run_cicd_default alpine \
-        wget -q -O /dev/null --post-data='{}' --header='Content-Type: application/json' \
-        http://nginx/login && {
-        echo "FAIL: /login uden felter burde returnere 400"
-        docker compose logs
-        exit 1
-      }
-      echo "PASS: /login validering OK"
+    # Test 2: input-validation on /login
+    - docker run --rm --network $DOCKER_NETWORK alpine wget -q -O /dev/null
+      --post-data='{}' --header='Content-Type: application/json' http://nginx/login
+      && { echo "FAIL: /login validation failed"; docker compose logs; exit 1; }
+    - echo "PASS: /login validation OK"
 
-    # Gem image i GitLab Container Registry
+    # Push image to registry
     - docker tag onzet-backend "${CI_REGISTRY_IMAGE}:latest"
     - docker push "${CI_REGISTRY_IMAGE}:latest"
 
-# ── Deploy til VPS via SSH ────────────────────────────────────────────────────
+# DEPLOYMENT
 deploy:
   stage: deploy
   image: alpine:latest
