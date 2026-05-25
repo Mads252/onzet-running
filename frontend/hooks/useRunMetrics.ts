@@ -16,7 +16,9 @@ export const getDistanceInKm = (start: Coordinate, end: Coordinate): number => {
   const lat1 = toRadians(start.latitude);
   const lat2 = toRadians(end.latitude);
 
-  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
 
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 
@@ -25,7 +27,10 @@ export const getDistanceInKm = (start: Coordinate, end: Coordinate): number => {
 // This getDistanceInMeters is only used at the moment for
 // trying to prevent gps jumps, might remove later and just
 // use the one with km or another one
-export const getDistanceInMeters = (start: Coordinate, end: Coordinate): number => {
+export const getDistanceInMeters = (
+  start: Coordinate,
+  end: Coordinate
+): number => {
   const earthRadiusM = 6371000;
 
   const dLat = toRadians(end.latitude - start.latitude);
@@ -34,7 +39,9 @@ export const getDistanceInMeters = (start: Coordinate, end: Coordinate): number 
   const lat1 = toRadians(start.latitude);
   const lat2 = toRadians(end.latitude);
 
-  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
 
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 
@@ -55,7 +62,10 @@ export const getTotalDistanceInKm = (locations: Coordinate[][]): number => {
   return total;
 };
 
-export const getPaceInMinPerKm = (distanceKm: number, elapsedSeconds: number): number => {
+export const getPaceInMinPerKm = (
+  distanceKm: number,
+  elapsedSeconds: number
+): number => {
   if (distanceKm <= 0) return 0;
   return elapsedSeconds / 60 / distanceKm;
 };
@@ -86,9 +96,13 @@ export const formatElapsedTime = (elapsedSeconds: number): string => {
 
   // If 1 hour or more → show HH:MM:SS
   if (hours > 0) {
-    return `${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+    return `${hours.toString().padStart(2, "0")}:${minutes
+      .toString()
+      .padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
   }
 
   // Otherwise → show MM:SS
-  return `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+  return `${minutes.toString().padStart(2, "0")}:${seconds
+    .toString()
+    .padStart(2, "0")}`;
 };

@@ -11,7 +11,13 @@ const EndRun = () => {
     <SafeAreaView>
       <View className=" absolute top-12 left-5 border-primary-600 border-2  z-10 p-2 flex-row bg-extra-dark rounded-full ">
         <Pressable onPress={() => router.back()}>
-          <Image source={require("@/assets/icons/arrowBack.svg")} placeholder={"Go Back"} contentFit="cover" transition={1000} style={{ width: 25, height: 25 }} />
+          <Image
+            source={require("@/assets/icons/arrowBack.svg")}
+            placeholder={"Go Back"}
+            contentFit="cover"
+            transition={1000}
+            style={{ width: 25, height: 25 }}
+          />
         </Pressable>
       </View>
       <View className="flex justify-center justify-items-center h-full w-full items-center">
@@ -24,7 +30,9 @@ const EndRun = () => {
             router.dismissAll();
           }}
         >
-          <Text className=" text-primary-50 font-InterSemiBold">Uploade Run</Text>
+          <Text className=" text-primary-50 font-InterSemiBold">
+            Uploade Run
+          </Text>
         </Pressable>
       </View>
     </SafeAreaView>

@@ -31,8 +31,20 @@ const FriendsStats = () => {
       : [];
 
   return (
-    <StatsContainer routerLink={"/runRankFullScreen"} containerTitle={"Weekly Run Rank"} iconName={"crownColor"}>
-      <View className="flex gap-4">{sortedFriends.length > 0 ? sortedFriends?.map((friend: any, i: number) => <IndividualFriendStats key={i} index={i} friend={friend} />) : <Text>No friends data available</Text>}</View>
+    <StatsContainer
+      routerLink={"/runRankFullScreen"}
+      containerTitle={"Weekly Run Rank"}
+      iconName={"crownColor"}
+    >
+      <View className="flex gap-4">
+        {sortedFriends.length > 0 ? (
+          sortedFriends?.map((friend: any, i: number) => (
+            <IndividualFriendStats key={i} index={i} friend={friend} />
+          ))
+        ) : (
+          <Text>No friends data available</Text>
+        )}
+      </View>
     </StatsContainer>
   );
 };

@@ -35,7 +35,9 @@ export function useRecordRun() {
 
   const [region, setRegion] = useState<Region | null>(null);
   const [isTracking, setIsTracking] = useState(false);
-  const [runStatus, setRunStatus] = useState<"idle" | "running" | "paused">("idle");
+  const [runStatus, setRunStatus] = useState<"idle" | "running" | "paused">(
+    "idle"
+  );
   const runStatusRef = useRef<"idle" | "running" | "paused">("idle");
   const [hasPermission, setHasPermission] = useState(false);
 
@@ -131,7 +133,7 @@ export function useRecordRun() {
           latitudeDelta: prev?.latitudeDelta ?? 0.02,
           longitudeDelta: prev?.longitudeDelta ?? 0.02,
         }));
-      },
+      }
     );
   }
 
@@ -156,7 +158,9 @@ export function useRecordRun() {
       {
         startTime: Date.now(),
         endTime: null,
-        startCoord: region ? { latitude: region.latitude, longitude: region.longitude } : null,
+        startCoord: region
+          ? { latitude: region.latitude, longitude: region.longitude }
+          : null,
         endCoord: null,
       },
     ]);
@@ -175,10 +179,12 @@ export function useRecordRun() {
           ? {
               ...breakItem,
               endTime: Date.now(),
-              endCoord: region ? { latitude: region.latitude, longitude: region.longitude } : null,
+              endCoord: region
+                ? { latitude: region.latitude, longitude: region.longitude }
+                : null,
             }
-          : breakItem,
-      ),
+          : breakItem
+      )
     );
     if (runStatusRef.current === "running") {
       setRouteSegments((prev) => [...prev, []]);

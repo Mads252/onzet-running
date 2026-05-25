@@ -23,7 +23,10 @@ const BackwardButton = ({ setStep, step }: BackwardButtonProps) => {
       }}
       className="mb-4 bg-primary-1000 border-2 border-primary-800 content-fit rounded-[8px] w-10 h-10 items-center justify-center"
     >
-      <Image style={{ width: 20, height: 20 }} source={require("../../assets/icons/arrowBack.svg")} />
+      <Image
+        style={{ width: 20, height: 20 }}
+        source={require("../../assets/icons/arrowBack.svg")}
+      />
     </Pressable>
   );
 };

@@ -9,7 +9,13 @@ const Profile = () => {
     <SafeAreaView>
       <View className=" absolute top-12 right-5 z-10 p-2 flex-row ">
         <Pressable onPress={() => router.push("/setting")}>
-          <Image source={require("@/assets/icons/settingIcon.svg")} placeholder={"Go Back"} contentFit="cover" transition={1000} style={{ width: 25, height: 25 }} />
+          <Image
+            source={require("@/assets/icons/settingIcon.svg")}
+            placeholder={"Go Back"}
+            contentFit="cover"
+            transition={1000}
+            style={{ width: 25, height: 25 }}
+          />
         </Pressable>
       </View>
       <ProfileInformation />

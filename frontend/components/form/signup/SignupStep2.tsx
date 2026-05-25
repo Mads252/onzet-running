@@ -23,9 +23,24 @@ const SignupStep2 = ({ setStep, step, data, setData }: SignupStep2Props) => {
   };
   return (
     <View className="flex flex-col gap-3">
-      <Input InputValue={data.birthday} setInputValue={(value) => setData(() => ({ ...data, birthday: value }))} placeholder="Enter birthday" inputHeader="Birthday" />
-      <Input InputValue={data.gender} setInputValue={(value) => setData(() => ({ ...data, gender: value }))} placeholder="Enter gender" inputHeader="Gender" />
-      <ButtonGradient buttonText="Continue" handleSubmit={handleSubmit} setStep={setStep} step={step} />
+      <Input
+        InputValue={data.birthday}
+        setInputValue={(value) => setData(() => ({ ...data, birthday: value }))}
+        placeholder="Enter birthday"
+        inputHeader="Birthday"
+      />
+      <Input
+        InputValue={data.gender}
+        setInputValue={(value) => setData(() => ({ ...data, gender: value }))}
+        placeholder="Enter gender"
+        inputHeader="Gender"
+      />
+      <ButtonGradient
+        buttonText="Continue"
+        handleSubmit={handleSubmit}
+        setStep={setStep}
+        step={step}
+      />
     </View>
   );
 };

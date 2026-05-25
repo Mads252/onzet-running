@@ -9,7 +9,14 @@ type RunActions = {
   startRun: () => Promise<void>;
   stopRun: () => Promise<void>;
 };
-const RunActionsContainer = ({ runStatus, isTracking, pauseRun, resumeRun, startRun, stopRun }: RunActions) => {
+const RunActionsContainer = ({
+  runStatus,
+  isTracking,
+  pauseRun,
+  resumeRun,
+  startRun,
+  stopRun,
+}: RunActions) => {
   return (
     <View className="justify-center flex-row gap-2 ">
       {runStatus === "idle" && (
@@ -23,7 +30,9 @@ const RunActionsContainer = ({ runStatus, isTracking, pauseRun, resumeRun, start
         >
           <View className="  z-10 p-4 flex-row rounded-lg  text-center ">
             <Pressable className="w-full" onPress={() => startRun()}>
-              <Text className="text-primary-50 text-center text-lg font-InterSemiBold py-1">Start Run</Text>
+              <Text className="text-primary-50 text-center text-lg font-InterSemiBold py-1">
+                Start Run
+              </Text>
             </Pressable>
           </View>
         </LinearGradient>
@@ -38,8 +47,13 @@ const RunActionsContainer = ({ runStatus, isTracking, pauseRun, resumeRun, start
           end={{ x: 0, y: 1 }}
         >
           <View className="  z-10 p-4 flex-row rounded-lg flex-1 ">
-            <Pressable className="w-full" onPress={isTracking ? pauseRun : resumeRun}>
-              <Text className="text-primary-50 text-center text-lg font-InterSemiBold py-1">{isTracking ? "Pause Run" : "Resume Run"}</Text>
+            <Pressable
+              className="w-full"
+              onPress={isTracking ? pauseRun : resumeRun}
+            >
+              <Text className="text-primary-50 text-center text-lg font-InterSemiBold py-1">
+                {isTracking ? "Pause Run" : "Resume Run"}
+              </Text>
             </Pressable>
           </View>
         </LinearGradient>
@@ -52,7 +66,9 @@ const RunActionsContainer = ({ runStatus, isTracking, pauseRun, resumeRun, start
               router.push("/endRun");
             }}
           >
-            <Text className="text-primary-50 text-center text-lg font-InterSemiBold py-1">Stop run</Text>
+            <Text className="text-primary-50 text-center text-lg font-InterSemiBold py-1">
+              Stop run
+            </Text>
           </Pressable>
         </View>
       )}

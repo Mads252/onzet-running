@@ -56,32 +56,51 @@ app.post("/login", async (req, res) => {
     if (!email || !password) {
       return res.status(400).json({ error: "Email and password are requried" });
     }
-    const [userAuth] = await db.query("SELECT `user_email`, `user_password` FROM `users` WHERE user_email = ?", [email]);
+    const [userAuth] = await db.query(
+      "SELECT `user_email`, `user_password` FROM `users` WHERE user_email = ?",
+      [email],
+    );
     if (userAuth.length === 0) {
       return res.status(401).json({ error: "Invalid email or password" });
     }
-    const passwordHashCompare = await bcrypt.compare(password, userAuth[0].user_password);
+    const passwordHashCompare = await bcrypt.compare(
+      password,
+      userAuth[0].user_password,
+    );
     if (!passwordHashCompare) {
       return res.status(401).json({ error: "Invalid email or password" });
     }
-    const [user_pk] = await db.query("SELECT `user_pk` FROM `users` WHERE user_email = ?", [email]);
+    const [user_pk] = await db.query(
+      "SELECT `user_pk` FROM `users` WHERE user_email = ?",
+      [email],
+    );
     const session_opaqua_token = crypto.randomBytes(32).toString("hex");
     const session_selector = crypto.randomBytes(16).toString("hex");
     const userId = user_pk[0].user_pk; // This should be the authenticated user's ID
-    const session_opaqua_token_hashed = crypto.createHash("sha256").update(session_opaqua_token).digest("hex");
+    const session_opaqua_token_hashed = crypto
+      .createHash("sha256")
+      .update(session_opaqua_token)
+      .digest("hex");
     const sessionCreatedAt = new Date(Date.now());
     const sessionExpiry = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); // 7 days from now
     const jwt_token = jwtSignToken(userId);
     const refreshToken = `${session_selector}.${session_opaqua_token}`;
 
-    await db.query("INSERT INTO `sessions` (`session_selector`, `session_verifer_hash`, `session_created_at`, `session_expired_at`, `user_fk`) VALUES (?, ?, ?, ?, ?)", [
-      session_selector,
-      session_opaqua_token_hashed,
-      sessionCreatedAt,
-      sessionExpiry,
-      userId,
-    ]);
-    return res.status(200).json({ jwt_token: jwt_token, success: true, refreshToken: refreshToken });
+    await db.query(
+      "INSERT INTO `sessions` (`session_selector`, `session_verifer_hash`, `session_created_at`, `session_expired_at`, `user_fk`) VALUES (?, ?, ?, ?, ?)",
+      [
+        session_selector,
+        session_opaqua_token_hashed,
+        sessionCreatedAt,
+        sessionExpiry,
+        userId,
+      ],
+    );
+    return res.status(200).json({
+      jwt_token: jwt_token,
+      success: true,
+      refreshToken: refreshToken,
+    });
   } catch (error) {
     console.error("Login error:", error);
     return res.status(500).json({
@@ -100,9 +119,14 @@ app.post("/signup", async (req, res) => {
       return res.status(400).json({ error: "All fields are required" });
     }
 
-    const [result] = await db.query("INSERT INTO `users`( `user_username`, `user_email`, `user_password`, `user_firstName`, `user_lastName`) VALUES (?, ?, ?, ?, ?)", [username, email, hashedPassword, firstName, lastName]);
+    const [result] = await db.query(
+      "INSERT INTO `users`( `user_username`, `user_email`, `user_password`, `user_firstName`, `user_lastName`) VALUES (?, ?, ?, ?, ?)",
+      [username, email, hashedPassword, firstName, lastName],
+    );
 
-    return res.status(201).json({ id: result.insertId, firstName, lastName, email });
+    return res
+      .status(201)
+      .json({ id: result.insertId, firstName, lastName, email });
   } catch (error) {
     console.error("Signup error:", error);
     return res.status(500).json({
@@ -124,11 +148,18 @@ app.post("/logout", async (req, res) => {
     // const userId = decoded.userId;
 
     // await db.query("DELETE FROM `sessions` WHERE user_fk = ?", [userId]);
-    await db.query("UPDATE sessions SET session_revoked_at = NOW() WHERE session_selector = ?", [session_selector]);
-    return res.status(200).json({ success: true, message: "Logged out successfully" });
+    await db.query(
+      "UPDATE sessions SET session_revoked_at = NOW() WHERE session_selector = ?",
+      [session_selector],
+    );
+    return res
+      .status(200)
+      .json({ success: true, message: "Logged out successfully" });
   } catch (error) {
     console.error("Logout error:", error);
-    return res.status(500).json({ error: error?.message ?? "Something went wrong" });
+    return res
+      .status(500)
+      .json({ error: error?.message ?? "Something went wrong" });
   }
 });
 
@@ -143,7 +174,10 @@ app.get("/getUserInSession", async (req, res) => {
       return res.status(401).json({ message: "Unauthorized" });
     }
     const userId = decoded.userId;
-    const [userInfo] = await db.query("SELECT `user_username`, `user_firstName`, `user_lastName` FROM `users` WHERE user_pk = ?", [userId]);
+    const [userInfo] = await db.query(
+      "SELECT `user_username`, `user_firstName`, `user_lastName` FROM `users` WHERE user_pk = ?",
+      [userId],
+    );
     return res.json({ user: userInfo });
   } catch (err) {
     console.error("Error fetching user in session:", err);
@@ -179,7 +213,10 @@ app.post("/refreshToken", async (req, res) => {
     const [session_selector, session_verifier] = refreshToken.split(".");
 
     // const [fetchedSession] = await db.query("SELECT * FROM `sessions` WHERE session_selector = ?", [session_selector]);
-    const [fetchedSession] = await db.query("SELECT * FROM sessions WHERE session_selector = ? AND session_revoked_at IS NULL AND session_expired_at > NOW() LIMIT 1;", [session_selector]);
+    const [fetchedSession] = await db.query(
+      "SELECT * FROM sessions WHERE session_selector = ? AND session_revoked_at IS NULL AND session_expired_at > NOW() LIMIT 1;",
+      [session_selector],
+    );
     const session_expired = fetchedSession[0].session_expired_at;
     const session_expired_timestamp = new Date(session_expired).getTime();
     const storedHashFromDB = fetchedSession[0].session_verifer_hash;
@@ -194,7 +231,10 @@ app.post("/refreshToken", async (req, res) => {
       return res.status(400).json({ error: "Refresh token is required" });
     }
 
-    const session_verifier_hashed = crypto.createHash("sha256").update(session_verifier).digest("hex");
+    const session_verifier_hashed = crypto
+      .createHash("sha256")
+      .update(session_verifier)
+      .digest("hex");
     if (session_verifier_hashed !== fetchedSession[0].session_verifer_hash) {
       return res.status(401).json({ message: "Invalid session verifier" });
     }
@@ -202,7 +242,12 @@ app.post("/refreshToken", async (req, res) => {
     // A way to prevent timing attacks, by comparing the hashes in a way that takes the same amount of
     // time regardless of when the first difference is found
 
-    if (!crypto.timingSafeEqual(Buffer.from(session_verifier_hashed, "hex"), Buffer.from(storedHashFromDB, "hex"))) {
+    if (
+      !crypto.timingSafeEqual(
+        Buffer.from(session_verifier_hashed, "hex"),
+        Buffer.from(storedHashFromDB, "hex"),
+      )
+    ) {
       return res.status(401).json({ message: "Invalid token" });
     }
 
@@ -237,14 +282,17 @@ app.post("/run-result", async (req, res) => {
     const startedAt = runData?.startedAt;
     const endedAt = runData?.endedAt;
 
-    await db.query("INSERT INTO `run_results`( `user_fk`, `run_distance`, `run_pace`, `run_time`, `run_start_time`, `run_end_time`) VALUES (?,?,?,?, FROM_UNIXTIME(?), FROM_UNIXTIME(?));", [
-      userId,
-      totalRunDistanceThreeDecimal,
-      paceTimeRun,
-      elapsedSecondsRun,
-      startedAt,
-      endedAt,
-    ]);
+    await db.query(
+      "INSERT INTO `run_results`( `user_fk`, `run_distance`, `run_pace`, `run_time`, `run_start_time`, `run_end_time`) VALUES (?,?,?,?, FROM_UNIXTIME(?), FROM_UNIXTIME(?));",
+      [
+        userId,
+        totalRunDistanceThreeDecimal,
+        paceTimeRun,
+        elapsedSecondsRun,
+        startedAt,
+        endedAt,
+      ],
+    );
   } catch (error) {
     console.error("Run failed to be saved:", error);
     return res.status(500).json({ error: "Run result failed" });
@@ -287,7 +335,10 @@ app.get("/personal-stats", async (req, res) => {
     }
     const userId = decoded.userId;
     // const userId = 7;
-    const [getPersonalStats] = await db.query("SELECT SUM(run_distance) AS total_distance, AVG(run_pace) AS average_pace, SUM(run_time) AS total_time FROM run_results WHERE user_fk = ?", [userId]);
+    const [getPersonalStats] = await db.query(
+      "SELECT SUM(run_distance) AS total_distance, AVG(run_pace) AS average_pace, SUM(run_time) AS total_time FROM run_results WHERE user_fk = ?",
+      [userId],
+    );
     console.log("Personal stats:", getPersonalStats);
     return res.json({ getPersonalStats });
   } catch (error) {
@@ -309,8 +360,14 @@ app.get("/profileInfo", async (req, res) => {
     }
     const userId = decoded.userId;
     console.log("UserId for profile info:", userId);
-    const [profileInfo] = await db.query("SELECT user_username, user_firstname, user_lastname FROM users WHERE user_pk = ?", [userId]);
-    const [friendshipRows] = await db.query(`SELECT COUNT(*) FROM friendships WHERE ( friendship_requester_user_fk = ? OR friendship_receiver_user_fk = ?) AND friendship_status = 'accepted' AND friendship_deleted_at IS NULL`, [userId, userId]);
+    const [profileInfo] = await db.query(
+      "SELECT user_username, user_firstname, user_lastname FROM users WHERE user_pk = ?",
+      [userId],
+    );
+    const [friendshipRows] = await db.query(
+      `SELECT COUNT(*) FROM friendships WHERE ( friendship_requester_user_fk = ? OR friendship_receiver_user_fk = ?) AND friendship_status = 'accepted' AND friendship_deleted_at IS NULL`,
+      [userId, userId],
+    );
     const friendCount = friendshipRows[0]["COUNT(*)"];
     console.log("Fetched profile info:", profileInfo);
     console.log("Fetched friendship rows:", friendCount);

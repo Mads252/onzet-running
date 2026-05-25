@@ -31,7 +31,10 @@ export async function PersonalInformation() {
     const userData = data?.profileInfo?.[0];
     const friendCount = data?.friendCount;
     if (!userData) {
-      console.warn("No personal profile information data found in response:", data);
+      console.warn(
+        "No personal profile information data found in response:",
+        data
+      );
       return null;
     }
     if (!friendCount) {
