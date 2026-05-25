@@ -1,5 +1,6 @@
 stages:
   - static
+  - security
   - dynamic
   - deploy
 
@@ -34,6 +35,38 @@ lint-frontend:
   script:
     - npm run lint
     - npm run format:check
+
+# ── Dependency Scanning Backend ──────────────────────────────────────────────────
+dependency-scan-backend:
+  stage: security
+  image: node:20-alpine
+  script:
+    - cd backend && npm ci
+    - npm audit --json > ../backend-audit.json || true
+    - npm audit --audit-level=moderate
+  artifacts:
+    reports:
+      dependency_scanning: backend-audit.json
+    paths:
+      - backend-audit.json
+    expire_in: 30 days
+  allow_failure: true
+
+# ── Dependency Scanning Frontend ────────────────────────────────────────────────
+dependency-scan-frontend:
+  stage: security
+  image: node:20-alpine
+  script:
+    - cd frontend && npm ci
+    - npm audit --json > ../frontend-audit.json || true
+    - npm audit --audit-level=moderate
+  artifacts:
+    reports:
+      dependency_scanning: frontend-audit.json
+    paths:
+      - frontend-audit.json
+    expire_in: 30 days
+  allow_failure: true
 
 # ── Byg, integrationstests og push til registry ───────────────────────────────
 build-test-push:
