@@ -71,12 +71,13 @@ dependency-scan-frontend:
 # DYNAMIC TESTS: BUILD, TEST AND PUSH
 build-test-push:
   stage: dynamic
-  image: registry.gitlab.com/henrikstroem/composer:latest
+  image: registry.gitlab.com/dev-env-exam/onzet_run_cicd/composer:latest
   services:
     - docker:dind
   variables:
     DOCKER_NETWORK: "onzet_run_cicd_default"
   before_script:
+    - sleep 30
     - echo "${CI_REGISTRY_PASSWORD}" | docker login --password-stdin -u "${CI_REGISTRY_USER}" "${CI_REGISTRY}"
   script:
     # Build backend image
