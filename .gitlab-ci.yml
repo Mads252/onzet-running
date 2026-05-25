@@ -87,14 +87,16 @@ build-test-push:
     - sleep 20
 
     # Test 1: nginx → backend → database (SELECT 1 via /health)
-    - docker run --rm --network $DOCKER_NETWORK alpine wget -q -O /dev/null http://nginx/health
-      || { echo "FAIL: /health failed"; docker compose logs; exit 1; }
+    - |
+      docker run --rm --network $DOCKER_NETWORK alpine wget -q -O /dev/null http://nginx/health \
+        || { echo "FAIL: /health failed"; docker compose logs; exit 1; }
     - echo "PASS: nginx → backend → database OK"
 
     # Test 2: input-validation on /login
-    - docker run --rm --network $DOCKER_NETWORK alpine wget -q -O /dev/null
-      --post-data='{}' --header='Content-Type: application/json' http://nginx/login
-      && { echo "FAIL: /login validation failed"; docker compose logs; exit 1; }
+    - |
+      docker run --rm --network $DOCKER_NETWORK alpine wget -q -O /dev/null \
+        --post-data='{}' --header='Content-Type: application/json' http://nginx/login \
+        && { echo "FAIL: /login validation failed"; docker compose logs; exit 1; }
     - echo "PASS: /login validation OK"
 
     # Push image to registry
