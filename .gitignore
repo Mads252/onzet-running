@@ -41,3 +41,6 @@ yarn-error.*
 .metro-health-check*
 .kotlin/
 app-example
+
+# backups for database
+backups/
