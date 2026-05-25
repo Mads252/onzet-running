@@ -20,8 +20,18 @@ const Form = () => {
 
   return (
     <View className="flex flex-col gap-3">
-      <Input InputValue={email} setInputValue={setEmail} placeholder="Enter email" inputHeader="Email" />
-      <Input InputValue={password} setInputValue={setPassword} placeholder="Enter password" inputHeader="Password" />
+      <Input
+        InputValue={email}
+        setInputValue={setEmail}
+        placeholder="Enter email"
+        inputHeader="Email"
+      />
+      <Input
+        InputValue={password}
+        setInputValue={setPassword}
+        placeholder="Enter password"
+        inputHeader="Password"
+      />
       <ButtonGradient buttonText="Log In" handleSubmit={handleSubmit} />
     </View>
   );

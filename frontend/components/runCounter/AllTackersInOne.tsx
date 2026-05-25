@@ -26,7 +26,13 @@ const AllTackersInOne = ({ routeSegments, isTracking }: DistanceRunProps) => {
       setStartedAt(Math.floor(Date.now() / 1000));
     }
     if (isTracking === false) {
-      setRunData({ totalRunDistance, elapsedSeconds, paceTime, startedAt, endedAt });
+      setRunData({
+        totalRunDistance,
+        elapsedSeconds,
+        paceTime,
+        startedAt,
+        endedAt,
+      });
       const now = Math.floor(Date.now() / 1000);
       setEndedAt(now);
     }
@@ -34,8 +40,16 @@ const AllTackersInOne = ({ routeSegments, isTracking }: DistanceRunProps) => {
   return (
     <View className=" bg-extra-dark rounded-full p-6 flex flex-row gap-2 justify-center w-full">
       <DistanceRun totalRunDistance={totalRunDistance} />
-      <TimerRun isTracking={isTracking} setElapsedSeconds={setElapsedSeconds} elapsedSeconds={elapsedSeconds} />
-      <PaceRun setPaceTime={setPaceTime} totalRunDistance={totalRunDistance} elapsedSeconds={elapsedSeconds} />
+      <TimerRun
+        isTracking={isTracking}
+        setElapsedSeconds={setElapsedSeconds}
+        elapsedSeconds={elapsedSeconds}
+      />
+      <PaceRun
+        setPaceTime={setPaceTime}
+        totalRunDistance={totalRunDistance}
+        elapsedSeconds={elapsedSeconds}
+      />
     </View>
   );
 };

@@ -39,18 +39,42 @@ const ProfileInformation = () => {
   return (
     <View className=" flex flex-row gap-4 px-8 py-4">
       <View className="w-20 h-20  rounded-full overflow-hidden">
-        <Image style={styles.image} source={require("@/assets/images/Placeholder.png")} />
+        <Image
+          style={styles.image}
+          source={require("@/assets/images/Placeholder.png")}
+        />
       </View>
       <View className=" flex gap-1">
         <Text className=" text-primary-50 font-Inter text-xl">
           {userData?.user_firstname} {userData?.user_lastname}
         </Text>
-        {friendCount > 0 ? <Text className=" text-primary-500 font-Inter">{friendCount} friends</Text> : <Text className=" text-primary-500 font-Inter">No friends yet</Text>}
+        {friendCount > 0 ? (
+          <Text className=" text-primary-500 font-Inter">
+            {friendCount} friends
+          </Text>
+        ) : (
+          <Text className=" text-primary-500 font-Inter">No friends yet</Text>
+        )}
 
         <View className=" flex flex-row gap-2">
-          <Pressable onPress={copyToClipboard} className=" flex flex-row gap-1 items-center">
-            <Text className=" text-primary-500 font-Inter">{userData?.user_username}</Text>
-            {copiedUsername !== "" ? <Image style={{ width: 15, height: 15 }} source={require("@/assets/icons/copyIconCheckGrey.svg")} /> : <Image style={{ width: 15, height: 15 }} source={require("@/assets/icons/copyIcon.svg")} />}
+          <Pressable
+            onPress={copyToClipboard}
+            className=" flex flex-row gap-1 items-center"
+          >
+            <Text className=" text-primary-500 font-Inter">
+              {userData?.user_username}
+            </Text>
+            {copiedUsername !== "" ? (
+              <Image
+                style={{ width: 15, height: 15 }}
+                source={require("@/assets/icons/copyIconCheckGrey.svg")}
+              />
+            ) : (
+              <Image
+                style={{ width: 15, height: 15 }}
+                source={require("@/assets/icons/copyIcon.svg")}
+              />
+            )}
           </Pressable>
         </View>
       </View>

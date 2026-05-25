@@ -20,9 +20,26 @@ const SignupStep1 = ({ setStep, step, data, setData }: SignupStep1Props) => {
   };
   return (
     <View className="flex flex-col gap-3">
-      <Input InputValue={data.firstName} setInputValue={(value) => setData(() => ({ ...data, firstName: value }))} placeholder="Enter first name" inputHeader="First Name" />
-      <Input InputValue={data.lastName} setInputValue={(value) => setData(() => ({ ...data, lastName: value }))} placeholder="Enter last name" inputHeader="Last Name" />
-      <ButtonGradient buttonText="Continue" handleSubmit={handleSubmit} setStep={setStep} step={step} />
+      <Input
+        InputValue={data.firstName}
+        setInputValue={(value) =>
+          setData(() => ({ ...data, firstName: value }))
+        }
+        placeholder="Enter first name"
+        inputHeader="First Name"
+      />
+      <Input
+        InputValue={data.lastName}
+        setInputValue={(value) => setData(() => ({ ...data, lastName: value }))}
+        placeholder="Enter last name"
+        inputHeader="Last Name"
+      />
+      <ButtonGradient
+        buttonText="Continue"
+        handleSubmit={handleSubmit}
+        setStep={setStep}
+        step={step}
+      />
     </View>
   );
 };

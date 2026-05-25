@@ -6,13 +6,22 @@ type PaceRunProps = {
   elapsedSeconds: number;
   setPaceTime: any;
 };
-const PaceRun = ({ totalRunDistance, elapsedSeconds, setPaceTime }: PaceRunProps) => {
+const PaceRun = ({
+  totalRunDistance,
+  elapsedSeconds,
+  setPaceTime,
+}: PaceRunProps) => {
   const pace = getPaceInMinPerKm(totalRunDistance, elapsedSeconds);
   useEffect(() => {
     const paceInSecounds = Math.round(pace * 60);
     setPaceTime(paceInSecounds);
   }, [elapsedSeconds, totalRunDistance]);
-  return <RunCounterContainer trackingNumber={formatPace(pace)} title={"Avg. pace (/km)"} />;
+  return (
+    <RunCounterContainer
+      trackingNumber={formatPace(pace)}
+      title={"Avg. pace (/km)"}
+    />
+  );
 };
 
 export default PaceRun;

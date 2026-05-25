@@ -4,7 +4,12 @@ type DistanceRunProps = {
 };
 
 const DistanceRun = ({ totalRunDistance }: DistanceRunProps) => {
-  return <RunCounterContainer trackingNumber={totalRunDistance.toFixed(2)} title={"Distance (km)"} />;
+  return (
+    <RunCounterContainer
+      trackingNumber={totalRunDistance.toFixed(2)}
+      title={"Distance (km)"}
+    />
+  );
 };
 
 export default DistanceRun;
