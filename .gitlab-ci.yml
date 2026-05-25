@@ -37,16 +37,15 @@ lint-frontend:
 dependency-scan-backend:
   stage: security
   image: node:20-alpine
-  before_script:
-    - cd backend && npm ci
   script:
-    - npm audit --json > audit-report.json || true
+    - cd backend && npm ci
+    - npm audit --json > ../backend-audit.json || true
     - npm audit --audit-level=moderate
   artifacts:
     reports:
-      dependency_scanning: audit-report.json
+      dependency_scanning: backend-audit.json
     paths:
-      - backend/audit-report.json
+      - backend-audit.json
     expire_in: 30 days
   allow_failure: true
 
@@ -54,16 +53,15 @@ dependency-scan-backend:
 dependency-scan-frontend:
   stage: security
   image: node:20-alpine
-  before_script:
-    - cd frontend && npm ci
   script:
-    - npm audit --json > audit-report.json || true
+    - cd frontend && npm ci
+    - npm audit --json > ../frontend-audit.json || true
     - npm audit --audit-level=moderate
   artifacts:
     reports:
-      dependency_scanning: audit-report.json
+      dependency_scanning: frontend-audit.json
     paths:
-      - frontend/audit-report.json
+      - frontend-audit.json
     expire_in: 30 days
   allow_failure: true
 
