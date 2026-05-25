@@ -1,3 +1,8 @@
+# Onzet Running
+
+[![Pipeline Status](https://gitlab.com/dev-env-exam/onzet_run_cicd/badges/main/pipeline.svg)](https://gitlab.com/dev-env-exam/onzet_run_cicd/-/pipelines)
+[![Coverage](https://gitlab.com/dev-env-exam/onzet_run_cicd/badges/main/coverage.svg)](https://gitlab.com/dev-env-exam/onzet_run_cicd/-/pipelines)
+
 Example setup for deploy variables
 
 ##Gitlab ci/cd values
