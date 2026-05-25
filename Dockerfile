@@ -1,3 +1,3 @@
-FROM composer:latest
+FROM docker:latest
 
-RUN apk add --no-cache docker-cli
+RUN apk add --no-cache composer
