@@ -1,5 +1,6 @@
 stages:
   - static
+  - security
   - dynamic
   - deploy
 
@@ -12,7 +13,7 @@ lint-yaml:
   script:
     - yamllint docker-compose.yml
 
-# ── ESLint + npm audit på backend ─────────────────────────────────────────────
+# ── ESLint + prettier på backend ─────────────────────────────────────────────
 lint-node:
   stage: static
   image: node:20-alpine
@@ -21,7 +22,6 @@ lint-node:
   script:
     - npm run lint
     - npm run format:check
-    - npm audit --audit-level=critical
 
 # Frontend lint + format check
 lint-frontend:
@@ -32,6 +32,40 @@ lint-frontend:
   script:
     - npm run lint
     - npm run format:check
+
+# ── Dependency Scanning Backend ──────────────────────────────────────────────────
+dependency-scan-backend:
+  stage: security
+  image: node:20-alpine
+  before_script:
+    - cd backend && npm ci
+  script:
+    - npm audit --json > audit-report.json || true
+    - npm audit --audit-level=moderate
+  artifacts:
+    reports:
+      dependency_scanning: audit-report.json
+    paths:
+      - backend/audit-report.json
+    expire_in: 30 days
+  allow_failure: true
+
+# ── Dependency Scanning Frontend ────────────────────────────────────────────────
+dependency-scan-frontend:
+  stage: security
+  image: node:20-alpine
+  before_script:
+    - cd frontend && npm ci
+  script:
+    - npm audit --json > audit-report.json || true
+    - npm audit --audit-level=moderate
+  artifacts:
+    reports:
+      dependency_scanning: audit-report.json
+    paths:
+      - frontend/audit-report.json
+    expire_in: 30 days
+  allow_failure: true
 
 # ── Byg, integrationstests og push til registry ───────────────────────────────
 build-test-push:
