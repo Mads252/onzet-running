@@ -12,7 +12,7 @@ lint-yaml:
   script:
     - yamllint docker-compose.yml
 
-# ── ESLint + npm audit på backend ─────────────────────────────────────────────
+# ── ESLint + npm audit + tests med coverage på backend ───────────────────────
 lint-node:
   stage: static
   image: node:20-alpine
@@ -21,6 +21,8 @@ lint-node:
   script:
     - npm run lint
     - npm audit --audit-level=critical
+    - npm run coverage
+  coverage: '/All files\s*\|\s*([\d.]+)/'
 
 # ── Byg, integrationstests og push til registry ───────────────────────────────
 build-test-push:
