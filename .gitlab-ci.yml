@@ -71,7 +71,7 @@ dependency-scan-frontend:
 # DYNAMIC TESTS: BUILD, TEST AND PUSH
 build-test-push:
   stage: dynamic
-  image: registry.gitlab.com/dev-env-exam/onzet_run_cicd:latest
+  image: registry.gitlab.com/henrikstroem/composer:latest
   services:
     - docker:dind
   variables:
