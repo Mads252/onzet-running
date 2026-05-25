@@ -78,6 +78,7 @@ build-test-push:
     DOCKER_NETWORK: "onzet_run_cicd_default"
   before_script:
     - echo "${CI_REGISTRY_PASSWORD}" | docker login --password-stdin -u "${CI_REGISTRY_USER}" "${CI_REGISTRY}"
+    - until docker ps; do sleep 1; done
   script:
     # Build backend image
     - docker build --pull -t onzet-backend ./backend
