@@ -4,11 +4,6 @@ stages:
   - dynamic
   - deploy
 
-cache:
-  paths:
-    - backend/node_modules/
-    - frontend/node_modules/
-
 # YAML CHECK
 lint-yaml:
   stage: static
